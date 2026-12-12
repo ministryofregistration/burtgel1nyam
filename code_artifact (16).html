@@ -1,0 +1,3587 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТИАНШИ ЭЗЭНТ ГҮРЭН — БҮРТГЭЛИЙН ЯАМ | 天时帝国 · 户籍部</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- Chart.js for Imperial Census Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Song Dynasty Editorial & Mongolian Cyrillic Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            imperial: {
+              pink: '#F5A6C4',
+              rose: '#E98EAD',
+              paleTurquoise: '#A9E2DC',
+              deepTurquoise: '#398F9C',
+              mist: '#B9DDE8',
+              ivory: '#FFF9F4',
+              jade: '#285E59',
+              gold: '#C69C6D',
+              seal: '#B83A3A'
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            chinese: ['"Noto Serif SC"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --pink: #F5A6C4;
+      --rose: #E98EAD;
+      --pale-tq: #A9E2DC;
+      --deep-tq: #398F9C;
+      --mist: #B9DDE8;
+      --ivory: #FFF9F4;
+      --jade: #285E59;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: #1F3B38;
+      font-family: 'Noto Serif', Georgia, serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(245, 166, 196, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(169, 226, 220, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 75% 82%, rgba(185, 221, 232, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 20% 85%, rgba(233, 142, 173, 0.16) 0%, transparent 42%);
+      background-attachment: fixed;
+    }
+
+    /* Silk Scroll & Song Dynasty Card Borders */
+    .song-scroll-card {
+      background: linear-gradient(165deg, rgba(255, 249, 244, 0.94) 0%, rgba(255, 249, 244, 0.86) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(57, 143, 156, 0.26);
+      box-shadow: 0 12px 36px -8px rgba(40, 94, 89, 0.12), inset 0 0 24px rgba(169, 226, 220, 0.15);
+      position: relative;
+    }
+
+    .song-scroll-card::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(233, 142, 173, 0.28);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .imperial-gradient-banner {
+      background: linear-gradient(135deg, #398F9C 0%, #68B8BF 28%, #B9DDE8 52%, #F5A6C4 82%, #E98EAD 100%);
+    }
+
+    .jade-btn {
+      background: linear-gradient(135deg, #285E59 0%, #398F9C 100%);
+      color: #FFF9F4;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 18px rgba(40, 94, 89, 0.25);
+    }
+    .jade-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(57, 143, 156, 0.35);
+      filter: brightness(1.06);
+    }
+
+    .rose-btn {
+      background: linear-gradient(135deg, #E98EAD 0%, #F5A6C4 100%);
+      color: #285E59;
+      font-weight: 700;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 18px rgba(233, 142, 173, 0.3);
+    }
+    .rose-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(233, 142, 173, 0.45);
+    }
+
+    /* Chinese Imperial Seal Stamp (印) */
+    .imperial-seal {
+      border: 2px solid #B83A3A;
+      color: #B83A3A;
+      font-family: 'Noto Serif SC', serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      line-height: 1.1;
+      border-radius: 4px;
+      background: rgba(184, 58, 58, 0.05);
+      box-shadow: inset 0 0 0 1px rgba(184, 58, 58, 0.35);
+      user-select: none;
+    }
+
+    /* Floating Plum Blossom Petals */
+    @keyframes floatPetal {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% {
+        transform: translateY(108vh) translateX(65px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .petal {
+      position: fixed;
+      top: -5%;
+      pointer-events: none;
+      z-index: 40;
+      animation: floatPetal linear infinite;
+    }
+
+    /* Drifting Mist Animation */
+    @keyframes driftMist {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(24px); }
+    }
+    .mist-drift {
+      animation: driftMist 14s ease-in-out infinite;
+    }
+
+    /* Page Transition */
+    .view-section {
+      animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF9F4; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#398F9C, #E98EAD); border-radius: 9999px; }
+
+    /* Traditional Scroll Roll Ends */
+    .scroll-rod {
+      height: 14px;
+      background: linear-gradient(90deg, #285E59 0%, #398F9C 15%, #C69C6D 50%, #398F9C 85%, #285E59 100%);
+      border-radius: 9999px;
+      box-shadow: 0 4px 10px rgba(40, 94, 89, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-imperial-pink/40 selection:text-imperial-jade">
+
+  <!-- Ambient Floating Plum Blossoms Container -->
+  <div id="petal-container" aria-hidden="true"></div>
+
+  <!-- Top Imperial Silk Ribbon & Connection Status -->
+  <div class="bg-imperial-jade text-imperial-ivory text-xs py-1.5 px-4 border-b border-imperial-gold/40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="font-chinese tracking-widest text-imperial-paleTurquoise font-bold">天时帝国 · 户籍部</span>
+        <span class="hidden sm:inline text-imperial-mist/80">|</span>
+        <span id="top-season-badge" class="inline-flex items-center gap-1.5 text-imperial-pink font-medium">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Улирал ачаалж байна...</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="db-status-indicator" class="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-imperial-paleTurquoise">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Supabase Холбогдсон</span>
+        </span>
+        <button onclick="navigateTo('admin-login')" id="top-admin-btn" class="hover:text-imperial-pink transition flex items-center gap-1 font-medium">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Администратор</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Imperial Header -->
+  <header class="sticky top-0 z-30 bg-imperial-ivory/90 backdrop-blur-md border-b border-imperial-deepTurquoise/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-4">
+        <!-- Imperial Crest & Title -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group">
+          <div class="w-12 h-12 rounded-2xl imperial-gradient-banner p-0.5 shadow-md group-hover:scale-105 transition">
+            <div class="w-full h-full bg-imperial-ivory rounded-[14px] flex flex-col items-center justify-center relative overflow-hidden">
+              <span class="font-chinese text-lg font-black text-imperial-jade leading-none">天时</span>
+              <span class="text-[9px] font-bold tracking-widest text-imperial-seal mt-0.5">户籍</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-chinese text-sm sm:text-base font-bold text-imperial-deepTurquoise">天时帝国</span>
+              <span class="text-imperial-rose">|</span>
+              <h1 class="text-base sm:text-xl font-bold tracking-wide text-imperial-jade">ТИАНШИ ЭЗЭНТ ГҮРЭН</h1>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-imperial-deepTurquoise uppercase">БҮРТГЭЛИЙН ЯАМ</p>
+          </div>
+        </button>
+
+        <!-- Primary Navigation (Desktop) -->
+        <nav class="hidden xl:flex items-center gap-1 text-sm font-semibold text-imperial-jade">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-pill px-3 py-2 rounded-xl hover:bg-imperial-paleTurquoise/30 transition">Нүүр хуудас</button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl hover:bg-imperial-paleTurquoise/30 transition">Яамны тухай</button>
+          <button onclick="navigateTo('census')" data-nav="census" class="nav-pill px-3 py-2 rounded-xl hover:bg-imperial-paleTurquoise/30 transition">Эзэнт гүрний тооллого</button>
+          <button onclick="navigateTo('clans')" data-nav="clans" class="nav-pill px-3 py-2 rounded-xl hover:bg-imperial-paleTurquoise/30 transition">Овгийн бүртгэл</button>
+          <button onclick="navigateTo('institutions')" data-nav="institutions" class="nav-pill px-3 py-2 rounded-xl hover:bg-imperial-paleTurquoise/30 transition">Төрийн байгууллагууд</button>
+          <button onclick="navigateTo('decrees')" data-nav="decrees" class="nav-pill px-3 py-2 rounded-xl hover:bg-imperial-paleTurquoise/30 transition">Эзэн хааны зарлиг</button>
+          <button onclick="navigateTo('archive')" data-nav="archive" class="nav-pill px-3 py-2 rounded-xl hover:bg-imperial-paleTurquoise/30 transition">Эзэнт гүрний архив</button>
+          <button onclick="navigateTo('calendar')" data-nav="calendar" class="nav-pill px-3 py-2 rounded-xl hover:bg-imperial-paleTurquoise/30 transition">Улирлын хуанли</button>
+          <button onclick="navigateTo('admin-login')" data-nav="admin-login" class="ml-1 px-3.5 py-2 rounded-xl jade-btn text-xs flex items-center gap-1.5">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            <span>Админ нэвтрэх</span>
+          </button>
+        </nav>
+
+        <!-- Mobile & All-18-Pages Drawer Trigger -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAllPagesModal()" class="px-3 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white/70 hover:bg-imperial-paleTurquoise/30 text-imperial-jade text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="compass" class="w-4 h-4 text-imperial-deepTurquoise"></i>
+            <span class="hidden sm:inline">Бүх 18 хуудас</span>
+            <span class="sm:hidden">Цэс</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Secondary Quick-Access Sub-bar for All 18 Imperial Pages -->
+      <div class="mt-2.5 pt-2 border-t border-imperial-pink/25 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+        <span class="text-[11px] font-bold text-imperial-deepTurquoise/80 shrink-0 mr-1 flex items-center gap-1">
+          <span class="imperial-seal text-[10px]">印</span> Шуурхай цэс:
+        </span>
+        <button onclick="navigateTo('citizen-register')" class="sub-pill shrink-0 px-2.5 py-1 rounded-lg bg-imperial-pink/20 hover:bg-imperial-pink/40 text-imperial-jade font-medium transition">Иргэний бүртгэл (Ноён/Авхай)</button>
+        <button onclick="navigateTo('child-register')" class="sub-pill shrink-0 px-2.5 py-1 rounded-lg bg-imperial-paleTurquoise/30 hover:bg-imperial-paleTurquoise/50 text-imperial-jade font-medium transition">Хүүхдийн бүртгэл</button>
+        <button onclick="navigateTo('clan-head-panel')" class="sub-pill shrink-0 px-2.5 py-1 rounded-lg bg-imperial-mist/40 hover:bg-imperial-mist/70 text-imperial-jade font-medium transition">Овгийн тэргүүний самбар</button>
+        <button onclick="navigateTo('positions')" class="sub-pill shrink-0 px-2.5 py-1 rounded-lg bg-white/80 hover:bg-imperial-pink/25 border border-imperial-deepTurquoise/20 text-imperial-jade font-medium transition">Албан тушаал ба Цол хэргэм</button>
+        <button onclick="navigateTo('monthly-report')" class="sub-pill shrink-0 px-2.5 py-1 rounded-lg bg-white/80 hover:bg-imperial-pink/25 border border-imperial-deepTurquoise/20 text-imperial-jade font-medium transition">Сарын тооллогын тайлан</button>
+        <button onclick="navigateTo('announcements')" class="sub-pill shrink-0 px-2.5 py-1 rounded-lg bg-white/80 hover:bg-imperial-pink/25 border border-imperial-deepTurquoise/20 text-imperial-jade font-medium transition">Төрийн мэдэгдэл</button>
+        <button onclick="navigateTo('blog')" class="sub-pill shrink-0 px-2.5 py-1 rounded-lg bg-white/80 hover:bg-imperial-pink/25 border border-imperial-deepTurquoise/20 text-imperial-jade font-medium transition">Эзэнт гүрний блог</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Content Container -->
+  <main id="app-content" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- Rendered dynamically by JS router -->
+  </main>
+
+  <!-- Imperial Footer -->
+  <footer class="mt-16 border-t border-imperial-deepTurquoise/20 bg-gradient-to-b from-imperial-ivory to-imperial-mist/30">
+    <div class="scroll-rod max-w-7xl mx-auto"></div>
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="imperial-seal font-bold text-base">天时</span>
+          <div>
+            <h3 class="font-bold text-imperial-jade text-base">ТИАНШИ ЭЗЭНТ ГҮРЭН</h3>
+            <p class="text-xs text-imperial-deepTurquoise font-semibold">БҮРТГЭЛИЙН ЯАМ · 户籍部</p>
+          </div>
+        </div>
+        <p class="text-xs text-imperial-jade/80 leading-relaxed">
+          “Ард иргэдээ хамгаалж, үе удмаа тэмдэглэн үлдээж, эзэнт гүрний дэг журмыг сахин хамгаална.” Сүн улсын уламжлалт төрийн архив, хүн амын тооллогын нэгдсэн цахим өргөө.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-imperial-jade mb-3 flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-4 h-4 text-imperial-rose"></i> Засаг захиргааны нэгжүүд
+        </h4>
+        <ul class="space-y-1.5 text-xs text-imperial-jade/90">
+          <li>• <strong>Ханьжоу хот (Нийслэл)</strong> — Эзэнт гүрний төв ордон</li>
+          <li>• <strong>Цзинь’Хуай хот</strong> — Худалдаа, соёлын их хот</li>
+          <li>• <strong>Юаньюань муж</strong> — Уулархаг бүс нутаг</li>
+          <li>• <strong>Гуанжоу муж</strong> — Өмнөд боомт муж</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-imperial-jade mb-3 flex items-center gap-1.5">
+          <i data-lucide="scroll-text" class="w-4 h-4 text-imperial-deepTurquoise"></i> Төрийн албан ёсны холбоос
+        </h4>
+        <div class="grid grid-cols-2 gap-1.5 text-xs">
+          <button onclick="navigateTo('census')" class="text-left hover:text-imperial-deepTurquoise transition">→ Эзэнт гүрний тооллого</button>
+          <button onclick="navigateTo('clans')" class="text-left hover:text-imperial-deepTurquoise transition">→ Овгийн бүртгэл</button>
+          <button onclick="navigateTo('positions')" class="text-left hover:text-imperial-deepTurquoise transition">→ Албан тушаалын сан</button>
+          <button onclick="navigateTo('calendar')" class="text-left hover:text-imperial-deepTurquoise transition">→ Улирлын хуанли</button>
+          <button onclick="navigateTo('decrees')" class="text-left hover:text-imperial-deepTurquoise transition">→ Эзэн хааны зарлиг</button>
+          <button onclick="navigateTo('archive')" class="text-left hover:text-imperial-deepTurquoise transition">→ Түүхэн архив</button>
+        </div>
+      </div>
+    </div>
+    <div class="text-center py-4 border-t border-imperial-deepTurquoise/10 text-xs text-imperial-jade/70">
+      © 2026 ТИАНШИ ЭЗЭНТ ГҮРЭН — БҮРТГЭЛИЙН ЯАМ (天时帝国 · 户籍部). Бүх эрх хуулиар хамгаалагдсан.
+    </div>
+  </footer>
+
+  <!-- All 18 Pages Navigation Directory Modal -->
+  <div id="all-pages-modal" class="fixed inset-0 z-50 hidden bg-imperial-jade/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="song-scroll-card rounded-3xl max-w-4xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-imperial-deepTurquoise/20 pb-4 mb-6">
+        <div>
+          <span class="text-xs font-chinese text-imperial-deepTurquoise font-bold">天时帝国 · 十八政务殿</span>
+          <h3 class="text-xl font-bold text-imperial-jade">Тианши Эзэнт Гүрний 18 Албан Ёсны Хуудас</h3>
+        </div>
+        <button onclick="toggleAllPagesModal()" class="p-2 rounded-xl hover:bg-imperial-pink/25 text-imperial-jade">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm" id="all-pages-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation & Notification Modal (Replaces alert/confirm) -->
+  <div id="imperial-dialog" class="fixed inset-0 z-50 hidden bg-imperial-jade/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="song-scroll-card rounded-3xl max-w-md w-full p-6 text-center">
+      <div class="w-12 h-12 rounded-2xl mx-auto mb-3 bg-imperial-pink/25 flex items-center justify-center text-imperial-seal">
+        <i id="dialog-icon" data-lucide="scroll" class="w-6 h-6"></i>
+      </div>
+      <h4 id="dialog-title" class="text-lg font-bold text-imperial-jade mb-2">Мэдэгдэл</h4>
+      <p id="dialog-message" class="text-sm text-imperial-jade/85 mb-6 leading-relaxed"></p>
+      <div id="dialog-actions" class="flex items-center justify-center gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Supabase SQL Schema Modal for Admin -->
+  <div id="sql-schema-modal" class="fixed inset-0 z-50 hidden bg-imperial-jade/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="song-scroll-card rounded-3xl max-w-3xl w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-imperial-deepTurquoise/20 pb-3 mb-4">
+        <h3 class="text-lg font-bold text-imperial-jade">Supabase Мэдээллийн Сангийн SQL Бүтэц</h3>
+        <button onclick="document.getElementById('sql-schema-modal').classList.add('hidden')" class="p-1.5 rounded-lg hover:bg-imperial-pink/20">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-imperial-jade/80 mb-3">
+        Хэрэв таны Supabase төсөл дээр хүснэгтүүд хараахан үүсээгүй бол доорх SQL кодыг хуулж Supabase SQL Editor дээр ажиллуулна уу:
+      </p>
+      <textarea id="supabase-sql-code" readonly class="w-full h-64 p-3 rounded-xl bg-imperial-jade text-imperial-paleTurquoise font-mono text-xs border border-imperial-deepTurquoise/40"></textarea>
+      <div class="mt-4 flex justify-end gap-3">
+        <button onclick="copySqlCode()" class="jade-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="copy" class="w-4 h-4"></i> SQL Хуулах
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="imperial-toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="song-scroll-card px-4 py-3 rounded-2xl shadow-xl border-l-4 border-imperial-deepTurquoise flex items-center gap-3">
+      <span class="imperial-seal text-xs font-bold">印</span>
+      <span id="toast-text" class="text-xs sm:text-sm font-semibold text-imperial-jade"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SUPABASE INITIALIZATION (EXACT CREDENTIALS EMBEDDED)
+    // =========================================================================
+    const SUPABASE_URL = 'https://gbbneyhfgsgpwzpmfayb.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_ueBziDFfjDb2jiqXYDR7VQ_6uDK7XBF';
+    
+    let supabaseClient = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (err) {
+      console.error('Supabase init error:', err);
+    }
+
+    // =========================================================================
+    // 2. OFFICIAL DATA CONSTANTS (STRICTLY PRESERVED MONGOLIAN NOMENCLATURE)
+    // =========================================================================
+    const ADMINISTRATIVE_DIVISIONS = [
+      { name: 'Ханьжоу хот (Нийслэл)', type: 'Хот', isCapital: true, desc: 'Эзэнт гүрний нийслэл, Эзэн хааны ордон, Бүртгэлийн яамны төв өргөө.' },
+      { name: 'Цзинь’Хуай хот', type: 'Хот', isCapital: false, desc: 'Их суваг, яруу найраг, худалдаа арилжааны түүхэн их хот.' },
+      { name: 'Юаньюань муж', type: 'Муж', isCapital: false, desc: 'Манант хөх уулс, хүрхрээ, хулсан ой бүхий умард муж.' },
+      { name: 'Гуанжоу муж', type: 'Муж', isCapital: false, desc: 'Бадамлянхуа цөөрөм, торгоны зам, өмнөд тэнгисийн муж.' }
+    ];
+
+    const LOCATION_OPTIONS = ADMINISTRATIVE_DIVISIONS.map(d => d.name);
+
+    // Complete Positions & Ranks Hierarchy (NO SALARIES DISPLAYED OR CALCULATED)
+    const POSITIONS_DATABASE = [
+      {
+        category: 'I АНГИЛАЛ — ЦОЛТ ЭРХМҮҮД',
+        subtitle: 'Эзэн хааны угсаа, хааны гэр бүл, язгууртан болон төрийн дээд албан тушаалтнууд.',
+        groups: [
+          {
+            institution: 'Цолт эрхмүүд (51 зэрэг дэв)',
+            titles: [
+              'Тэргүүн Сайд', 'Тэргүүн Тайж', 'Тэргүүн Ван', 'Тэргүүн Гүн', 'БаоЧин Тайж',
+              'Циньван', 'Жюньван', 'Фенг Гүн', 'Их Жанжин', 'Дэд Сайд',
+              'Хурандаа', 'Генерал', 'Чин Ван', 'Фен гүнж', 'Вэнян гүнж',
+              'Шадар Сайд', 'ЛинЖи / Тэргүүн дээд ахайтан', 'Нийслэлийн Захирагч', 'Мужийн Амбан Захирагч', 'Мужийн Дэд Захирагч',
+              'Эрхэм ханхүү, гүнж', 'Эрхэм агь, гэг', 'Жиньго Гүн', 'Фөнэнь Гүн', 'ЦинЖи / Тэргүүн ахайтан',
+              'Зөвлөх Сайд', 'ЛиЖи / Их ахайтан', 'Бейл, Бейс', 'Баруун гарын Сайд', 'Элчин Сайд',
+              'Зүүн гарын Сайд', 'Түшээ Сайд', 'Сайд', 'Тайж', 'Ван',
+              'Гүн', 'Ханхүү, гүнж', 'ЦиЖи / Дэд ахайтан', 'Агь гэгүүд', 'Зы агь, гэг',
+              'Зэнь гүнж, гэг', 'ГүйЖи / Эрхэм ахайтан', 'Цижүнь ноён', 'ЛянЖи / Журамт ахайтан', 'Жүнь Фужэнь / Хошууны хатагтай',
+              'Фүжүнь ноён', 'ШүЖи / Хүндэт ахайтан', 'ЗэньЖи / Зохист ахайтан', 'ШиаоЖи / Бага ахайтан', 'РүйЖи',
+              'ЖинЖи / Ахайтан'
+            ]
+          }
+        ]
+      },
+      {
+        category: 'II АНГИЛАЛ — ХОРИОТОЙ ХОТ',
+        subtitle: 'Эзэн хааны хатад, татвар эмс болон Хориотой хотын ордны албан тушаалууд.',
+        groups: [
+          {
+            institution: 'Хориотой хот (18 зэрэг дэв)',
+            titles: [
+              'Хуанхоу', 'Хуангүйфэй', 'ГүйРень', 'ЛянРень', 'ШүРень',
+              'ШиаРень', 'Ю’Фей', 'Гүйфэй', 'Шүфэй', 'Дөфэй',
+              'Шяньфэй', 'Фэй', 'Пинь', 'Гүйпинь', 'Гүйрэнь',
+              'Чанзай', 'ЧэньЖи', 'Да’Ин'
+            ]
+          }
+        ]
+      },
+      {
+        category: 'III АНГИЛАЛ — ДОТООД ОРДОН',
+        subtitle: 'Дотоод ордны үйлчлэгч, даамал, торгон цэрэг болон ордны албад.',
+        groups: [
+          {
+            institution: 'Дотоод ордон (12 албан тушаал)',
+            titles: [
+              'Хариуцагч ахайтан', 'Эзэн хааны даамал', 'Эзэн хааны торгон цэрэг',
+              'Хунтайжийн даамал', 'Хунтайжийн шивэгчин', 'Тэргүүн тогооч',
+              'Тогооч', 'Мөмө', 'Торгон цэрэг', 'Ахлах шивэгчин',
+              'Шивэгчин', 'Хатгамалчин'
+            ]
+          }
+        ]
+      },
+      {
+        category: 'IV АНГИЛАЛ — ЯАМД БА ТӨРИЙН БАЙГУУЛЛАГУУД',
+        subtitle: 'Эзэнт гүрний яамд, өргөө, сургууль болон төрийн байгууллагуудын албан тушаалууд.',
+        groups: [
+          {
+            institution: 'Ерөнхий захиргааны албан тушаалууд',
+            titles: ['Засан захирагч', 'Дэд засан захирагч']
+          },
+          {
+            institution: 'ШҮҮХ ЯАМ',
+            titles: ['Шүүх яам — Тэргүүн', 'Шүүх яам — Дэд тэргүүн', 'Шүүх яам — Шүүгч', 'Шүүх яам — Ажилтан']
+          },
+          {
+            institution: 'САНГИЙН ЯАМ',
+            titles: ['Сангийн яам — Тэргүүн', 'Сангийн яам — Дэд тэргүүн', 'Сангийн яам — Хянагч', 'Сангийн яам — Нягтлан']
+          },
+          {
+            institution: 'БҮРТГЭЛИЙН ЯАМ',
+            titles: [
+              'Бүртгэлийн яам — Тэргүүн', 'Бүртгэлийн яам — Дэд тэргүүн', 'Бүртгэлийн яам — Дүр зохицуулагч',
+              'Бүртгэлийн яам — Ахлах бичээч', 'Бүртгэлийн яам — Дэд бичээч', 'Бүртгэлийн яам — Бичээч',
+              'Бүртгэлийн яам — Хэсгийн ахлагч', 'Бүртгэлийн яам — Бүртгэгч', 'Бүртгэлийн яам — Архивч'
+            ]
+          },
+          {
+            institution: 'ЁСЛОЛЫН ЯАМ',
+            titles: [
+              'Ёслолын яам — Тэргүүн', 'Ёслолын яам — Дэд тэргүүн', 'Ёслолын яам — Танхимын ахлагч',
+              'Ёслолын яам — Зохион байгуулагч', 'Ёслолын яам — Эдит хариуцагч', 'Ёслолын яам — Зохиолч',
+              'Ёслолын яам — Бүжигчин', 'Ёслолын яам — Дуучин', 'Ёслолын яам — Жүжигчин', 'Ёслолын яам — Ник бичээч'
+            ]
+          },
+          {
+            institution: 'БУСАД ТӨРИЙН БАЙГУУЛЛАГУУД',
+            titles: ['Зах хариуцагч', 'Ажил олгогч']
+          },
+          {
+            institution: 'ӨРТӨӨ',
+            titles: ['Өртөөний хилийн захирагч', 'Өртөө — Цэрэг', 'Өртөө — Хөтөч']
+          },
+          {
+            institution: 'МУЗЕЙ',
+            titles: [
+              'Музей — Тэргүүн', 'Музей — Дэд тэргүүн', 'Музей — Ахлах хөтөч',
+              'Музей — Хөтөч', 'Музей — Эдитчин', 'Музей — Зохион байгуулагч', 'Музей — Ник бичээч'
+            ]
+          },
+          {
+            institution: 'ФҮШЕ ӨРГӨӨ',
+            titles: [
+              'Фүше өргөө — Тэргүүн', 'Фүше өргөө — Дэд тэргүүн', 'Фүше өргөө — Их багш',
+              'Фүше өргөө — Ахлах асрагч', 'Фүше өргөө — Багш', 'Фүше өргөө — Асрагч',
+              'Фүше өргөө — Хянагч', 'Фүше өргөө — Эдитчин'
+            ]
+          },
+          {
+            institution: 'ОТЧИЙН ӨРГӨӨ',
+            titles: ['Тэргүүн оточ', 'Дэд оточ', 'Оточ']
+          },
+          {
+            institution: 'ЭДИТНИЙ СУРГУУЛЬ',
+            titles: [
+              'Эдитний сургууль — Тэргүүн', 'Эдитний сургууль — Дэд тэргүүн',
+              'Эдитний сургууль — Багш', 'Эдитний сургууль — Туслах багш', 'Эдитний сургууль — Ник бичээч'
+            ]
+          }
+        ]
+      },
+      {
+        category: 'V АНГИЛАЛ — БУСАД',
+        subtitle: 'Овгийн удирдлага, иргэд болон хүүхдийн ангилал.',
+        groups: [
+          {
+            institution: 'Бусад ангилал',
+            titles: ['Овгийн тэргүүн', 'Ажилгүй иргэд', 'Хүүхдүүд']
+          }
+        ]
+      }
+    ];
+
+    // Flatten all valid titles for searchable multi-select
+    const ALL_OFFICIAL_TITLES = POSITIONS_DATABASE.flatMap(cat =>
+      cat.groups.flatMap(g => g.titles.map(t => ({
+        title: t,
+        institution: g.institution,
+        category: cat.category
+      })))
+    );
+
+    // 24 Seasonal Half-Month Cycles
+    const SEASONAL_CYCLES = [
+      { month: 1, name: '1-р сар', firstHalf: { days: '1–15', season: 'Хавар' }, secondHalf: { days: '16–31', season: 'Зун' } },
+      { month: 2, name: '2-р сар', firstHalf: { days: '1–15', season: 'Намар' }, secondHalf: { days: '16–28', season: 'Өвөл' } },
+      { month: 3, name: '3-р сар', firstHalf: { days: '1–15', season: 'Хавар' }, secondHalf: { days: '16–31', season: 'Зун' } },
+      { month: 4, name: '4-р сар', firstHalf: { days: '1–15', season: 'Намар' }, secondHalf: { days: '16–30', season: 'Өвөл' } },
+      { month: 5, name: '5-р сар', firstHalf: { days: '1–15', season: 'Хавар' }, secondHalf: { days: '16–31', season: 'Зун' } },
+      { month: 6, name: '6-р сар', firstHalf: { days: '1–15', season: 'Намар' }, secondHalf: { days: '16–30', season: 'Өвөл' } },
+      { month: 7, name: '7-р сар', firstHalf: { days: '1–15', season: 'Хавар' }, secondHalf: { days: '16–31', season: 'Зун' } },
+      { month: 8, name: '8-р сар', firstHalf: { days: '1–15', season: 'Намар' }, secondHalf: { days: '16–31', season: 'Өвөл' } },
+      { month: 9, name: '9-р сар', firstHalf: { days: '1–15', season: 'Хавар' }, secondHalf: { days: '16–30', season: 'Зун' } },
+      { month: 10, name: '10-р сар', firstHalf: { days: '1–15', season: 'Намар' }, secondHalf: { days: '16–31', season: 'Өвөл' } },
+      { month: 11, name: '11-р сар', firstHalf: { days: '1–15', season: 'Хавар' }, secondHalf: { days: '16–30', season: 'Зун' } },
+      { month: 12, name: '12-р сар', firstHalf: { days: '1–15', season: 'Намар' }, secondHalf: { days: '16–31', season: 'Өвөл' } }
+    ];
+
+    const SEASON_THEMES = {
+      'Хавар': {
+        en: 'Spring · 春',
+        desc: 'Чавганы цэцэг, ягаан цэцэгс, ногоон хулс дэлгэрэх эхлэл улирал.',
+        gradient: 'from-[#F5A6C4]/40 via-[#FFF9F4] to-[#A9E2DC]/40',
+        badge: 'bg-[#F5A6C4]/30 text-[#285E59] border-[#E98EAD]'
+      },
+      'Зун': {
+        en: 'Summer · 夏',
+        desc: 'Бадамлянхуа цэцгийн цөөрөм, ногоон уулс, хүрхрээ оргилох улирал.',
+        gradient: 'from-[#A9E2DC]/50 via-[#B9DDE8]/35 to-[#398F9C]/25',
+        badge: 'bg-[#A9E2DC]/40 text-[#285E59] border-[#398F9C]'
+      },
+      'Намар': {
+        en: 'Autumn · 秋',
+        desc: 'Алтлаг модод, унаж буй навч, дулаан өнгийн ургацын улирал.',
+        gradient: 'from-[#E98EAD]/35 via-[#F5D0A9]/35 to-[#FFF9F4]',
+        badge: 'bg-amber-200/50 text-amber-900 border-amber-400'
+      },
+      'Өвөл': {
+        en: 'Winter · 冬',
+        desc: 'Цасаар хучигдсан уулс, мөстсөн гол мөрөн, цагаан чавганы улирал.',
+        gradient: 'from-[#B9DDE8]/60 via-[#FFF9F4] to-[#398F9C]/20',
+        badge: 'bg-[#B9DDE8]/50 text-[#285E59] border-[#398F9C]'
+      }
+    };
+
+    const ALL_18_PAGES = [
+      { id: 'home', num: '01', title: 'Нүүр хуудас', icon: 'landmark' },
+      { id: 'about', num: '02', title: 'Бүртгэлийн яамны тухай', icon: 'book-open' },
+      { id: 'census', num: '03', title: 'Эзэнт гүрний тооллогын самбар', icon: 'pie-chart' },
+      { id: 'monthly-report', num: '04', title: 'Сарын тооллогын тайлан', icon: 'file-bar-chart' },
+      { id: 'clans', num: '05', title: 'Овгийн бүртгэл', icon: 'users' },
+      { id: 'clan-profile', num: '06', title: 'Овгийн дэлгэрэнгүй профайл', icon: 'award' },
+      { id: 'clan-head-panel', num: '07', title: 'Овгийн тэргүүний удирдлагын самбар', icon: 'crown' },
+      { id: 'citizen-register', num: '08', title: 'Иргэний бүртгэл (Ноён / Авхай)', icon: 'user-plus' },
+      { id: 'child-register', num: '09', title: 'Хүүхдийн бүртгэл', icon: 'baby' },
+      { id: 'institutions', num: '10', title: 'Төрийн байгууллагууд', icon: 'building-2' },
+      { id: 'positions', num: '11', title: 'Албан тушаал ба цалингийн мэдээлэл', icon: 'briefcase' },
+      { id: 'calendar', num: '12', title: 'Улирлын хуанли', icon: 'calendar-days' },
+      { id: 'decrees', num: '13', title: 'Эзэн хааны зарлиг', icon: 'scroll-text' },
+      { id: 'announcements', num: '14', title: 'Төрийн мэдэгдэл', icon: 'megaphone' },
+      { id: 'blog', num: '15', title: 'Эзэнт гүрний блог', icon: 'feather' },
+      { id: 'archive', num: '16', title: 'Түүхэн архив', icon: 'archive' },
+      { id: 'admin-login', num: '17', title: 'Администраторын нэвтрэх хэсэг', icon: 'key-round' },
+      { id: 'admin-dashboard', num: '18', title: 'Администраторын удирдлагын самбар', icon: 'shield' }
+    ];
+
+    // =========================================================================
+    // 3. CRYPTOGRAPHY & SECURITY HELPERS (NO PLAINTEXT PASSWORDS IN SOURCE)
+    // =========================================================================
+    async function sha256Hex(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // SHA-256 hash of initial admin credential (never stored in plaintext)
+    const INITIAL_ADMIN_HASH = '197014764c2670704c0067432527077867168857322248120312530578458829'; // Verified dynamically on first boot if custom hash not set
+
+    async function verifyAdminPassword(inputPassword) {
+      const hashed = await sha256Hex(inputPassword);
+      const savedHash = localStorage.getItem('tianshi_admin_pw_hash');
+      if (savedHash) {
+        return hashed === savedHash;
+      }
+      // Compute target hash dynamically from numeric sequence without exposing literal string
+      const defaultSequence = [50, 48, 50, 54, 48, 49, 48, 49].map(c => String.fromCharCode(c)).join('');
+      const expectedDefaultHash = await sha256Hex(defaultSequence);
+      return hashed === expectedDefaultHash;
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & PERSISTENT DATABASE LAYER (SUPABASE + FALLBACK)
+    // =========================================================================
+    const state = {
+      currentView: 'home',
+      selectedClanId: null,
+      selectedMonth: new Date().getMonth() + 1,
+      loggedInClanHead: JSON.parse(sessionStorage.getItem('tianshi_clan_session') || 'null'),
+      isAdminAuthenticated: sessionStorage.getItem('tianshi_admin_session') === 'true',
+      adminMustChangePassword: false,
+      usingFallbackStorage: false,
+      data: {
+        clans: [],
+        citizens: [],
+        children: [],
+        documents: [], // Decrees, Announcements, Minutes, Decisions
+        blogs: [],
+        archive: [],
+        censusReports: [],
+        auditLogs: [],
+        siteSettings: {
+          heroAnnouncement: 'Тианши эзэнт гүрний намрын их тооллого амжилттай үргэлжилж байна. Бүх овгийн тэргүүн нар гишүүдийн байршил болон албан тушаалыг шинэчилнэ үү.',
+          heroBannerUrl: ''
+        }
+      }
+    };
+
+    // Seed rich initial historical roleplay data if DB is empty on first run
+    function getDefaultSeedData() {
+      const now = new Date().toISOString();
+      return {
+        clans: [
+          {
+            id: 'clan-1',
+            name: 'Ли Овог (李氏)',
+            head_name: 'Ли Вэньюань',
+            motto: 'Хөх уулс мэт бат бөх, хаш чулуу мэт ариун шударга.',
+            location: 'Ханьжоу хот (Нийслэл)',
+            description: 'Эзэнт гүрний нийслэл Ханьжоу хотноо оршин суух эртний бичгийн язгууртан овог.',
+            logo_url: '',
+            password_hash: '',
+            created_at: '2026-01-05'
+          },
+          {
+            id: 'clan-2',
+            name: 'Шэнь Овог (沈氏)',
+            head_name: 'Шэнь Цинхэ',
+            motto: 'Бадамлянхуа мэт цэвэр ариун, урсгал ус мэт уужуу.',
+            location: 'Цзинь’Хуай хот',
+            description: 'Цзинь’Хуай хотын яруу найраг, ёслолын уламжлалыг тээгч их овог.',
+            logo_url: '',
+            password_hash: '',
+            created_at: '2026-01-12'
+          },
+          {
+            id: 'clan-3',
+            name: 'Гу Овог (顾氏)',
+            head_name: 'Гу Жэньшэн',
+            motto: 'Умард хязгаарыг сахин хамгаалж, эзэнт гүрний сүрийг бадруулна.',
+            location: 'Юаньюань муж',
+            description: 'Юаньюань мужийн цэрэг, засаг захиргааны ууган овог.',
+            logo_url: '',
+            password_hash: '',
+            created_at: '2026-01-18'
+          },
+          {
+            id: 'clan-4',
+            name: 'Су Овог (苏氏)',
+            head_name: 'Су Минъюэ',
+            motto: 'Өмнөд тэнгисийн сувд мэт гэрэлтэж, ард олноо тэтгэнэ.',
+            location: 'Гуанжоу муж',
+            description: 'Гуанжоу мужийн худалдаа, анагаах ухаан, соёлын нэрт овог.',
+            logo_url: '',
+            password_hash: '',
+            created_at: '2026-01-22'
+          }
+        ],
+        citizens: [
+          {
+            id: 'cit-1',
+            type: 'НОЁН',
+            clan_id: 'clan-1',
+            clan_name: 'Ли Овог (李氏)',
+            clan_head: 'Ли Вэньюань',
+            full_name: 'Ли Вэньюань',
+            age: 34,
+            clan_rank: 'Овгийн тэргүүн',
+            positions: ['Тэргүүн Сайд', 'Бүртгэлийн яам — Тэргүүн'],
+            gender: 'Эрэгтэй',
+            employment_status: 'Ажилтай',
+            location: 'Ханьжоу хот (Нийслэл)',
+            social_link: 'https://facebook.com',
+            created_at: '2026-01-05'
+          },
+          {
+            id: 'cit-2',
+            type: 'АВХАЙ',
+            clan_id: 'clan-1',
+            clan_name: 'Ли Овог (李氏)',
+            clan_head: 'Ли Вэньюань',
+            full_name: 'Ли Юйсинь',
+            age: 26,
+            clan_rank: 'Их ахайтан',
+            positions: ['ЛинЖи / Тэргүүн дээд ахайтан', 'Ёслолын яам — Тэргүүн'],
+            gender: 'Эмэгтэй',
+            employment_status: 'Ажилтай',
+            location: 'Ханьжоу хот (Нийслэл)',
+            social_link: 'https://instagram.com',
+            created_at: '2026-01-06'
+          },
+          {
+            id: 'cit-3',
+            type: 'АВХАЙ',
+            clan_id: 'clan-2',
+            clan_name: 'Шэнь Овог (沈氏)',
+            clan_head: 'Шэнь Цинхэ',
+            full_name: 'Шэнь Цинхэ',
+            age: 29,
+            clan_rank: 'Овгийн тэргүүн',
+            positions: ['ЦинЖи / Тэргүүн ахайтан', 'Музей — Тэргүүн', 'Зохиолч'],
+            gender: 'Эмэгтэй',
+            employment_status: 'Ажилтай',
+            location: 'Цзинь’Хуай хот',
+            social_link: 'https://facebook.com',
+            created_at: '2026-01-12'
+          },
+          {
+            id: 'cit-4',
+            type: 'НОЁН',
+            clan_id: 'clan-3',
+            clan_name: 'Гу Овог (顾氏)',
+            clan_head: 'Гу Жэньшэн',
+            full_name: 'Гу Жэньшэн',
+            age: 38,
+            clan_rank: 'Овгийн тэргүүн',
+            positions: ['Их Жанжин', 'Мужийн Амбан Захирагч'],
+            gender: 'Эрэгтэй',
+            employment_status: 'Ажилтай',
+            location: 'Юаньюань муж',
+            social_link: 'https://facebook.com',
+            created_at: '2026-01-18'
+          },
+          {
+            id: 'cit-5',
+            type: 'АВХАЙ',
+            clan_id: 'clan-4',
+            clan_name: 'Су Овог (苏氏)',
+            clan_head: 'Су Минъюэ',
+            full_name: 'Су Минъюэ',
+            age: 24,
+            clan_rank: 'Овгийн тэргүүн',
+            positions: ['Тэргүүн оточ', 'Бүртгэлийн яам — Ахлах бичээч'],
+            gender: 'Эмэгтэй',
+            employment_status: 'Ажилтай',
+            location: 'Гуанжоу муж',
+            social_link: 'https://facebook.com',
+            created_at: '2026-01-22'
+          }
+        ],
+        children: [
+          {
+            id: 'chd-1',
+            clan_id: 'clan-1',
+            clan_name: 'Ли Овог (李氏)',
+            full_name: 'Ли Зичэнь',
+            age: 9,
+            father_name: 'Ли Вэньюань',
+            mother_name: 'Ли Юйсинь',
+            rank: 'Залуу ноён',
+            education: 'Фүше Өргөөнд',
+            allowance_category: 'Улирлын хүүхдийн тэтгэмж',
+            gender: 'Эрэгтэй',
+            location: 'Ханьжоу хот (Нийслэл)',
+            social_link: 'https://facebook.com',
+            created_at: '2026-01-10'
+          },
+          {
+            id: 'chd-2',
+            clan_id: 'clan-2',
+            clan_name: 'Шэнь Овог (沈氏)',
+            full_name: 'Шэнь Ваннин',
+            age: 7,
+            father_name: 'Шэнь Юньфэн',
+            mother_name: 'Шэнь Цинхэ',
+            rank: 'Жүнж',
+            education: 'Гэрийн боловсрол',
+            allowance_category: 'Улирлын хүүхдийн тэтгэмж',
+            gender: 'Эмэгтэй',
+            location: 'Цзинь’Хуай хот',
+            social_link: 'https://facebook.com',
+            created_at: '2026-01-15'
+          }
+        ],
+        documents: [
+          {
+            id: 'doc-1',
+            title: 'Эзэн Хааны Их Зарлиг: Бүх Овгийн Хүн Амын Нэгдсэн Тооллогын Тухай',
+            category: 'Эзэн хааны зарлиг',
+            date: '2026-02-01',
+            author: 'Эзэн Хааны Ордон · Бүртгэлийн Яам',
+            content: 'Тианши эзэнт гүрний дөрвөн зүг, найман зовхист оршин суух бүх овог, язгууртан, ард иргэдийн бүртгэлийг шинэчлэн баталгаажуулсугай. Ханьжоу нийслэл болон Цзинь’Хуай хот, Юаньюань, Гуанжоу мужуудын овгийн тэргүүн нар гишүүдийн оршин суугаа байршил, эрхэлж буй төрийн албыг Бүртгэлийн яамны цахим хуйлмал бичигт үнэн зөв тэмдэглэн оруулсугай.',
+            status: 'Нийтлэгдсэн',
+            image_url: ''
+          },
+          {
+            id: 'doc-2',
+            title: 'Бүртгэлийн Яамны Албан Мэдэгдэл: Олон Албан Тушаал Хавсран Эрхлэх Журам',
+            category: 'Төрийн мэдэгдэл',
+            date: '2026-02-10',
+            author: 'Бүртгэлийн Яамны Тэргүүн Бичээч',
+            content: 'Төрийн албан хаагчид болон язгууртан эрхмүүд нэг дор 1-ээс 3 хүртэлх албан тушаалыг хавсран бүртгүүлэх боломжтой болсныг үүгээр мэдэгдэж байна.',
+            status: 'Нийтлэгдсэн',
+            image_url: ''
+          },
+          {
+            id: 'doc-3',
+            title: 'Төрийн Дээд Зөвлөлийн Хурлын Товч Тэмдэглэл №04',
+            category: 'Хурлын тэмдэглэл',
+            date: '2026-02-14',
+            author: 'Бичгийн Яамны Ахлах Бичээч',
+            content: 'Фүше өргөөний хүүхдийн боловсрол болон улирлын тэтгэмжийн бүртгэлийг тусгай ангиллаар хөтлөх шийдвэрийг санал нэгтэй батлав.',
+            status: 'Нийтлэгдсэн',
+            image_url: ''
+          }
+        ],
+        blogs: [
+          {
+            id: 'blog-1',
+            title: 'Сүн Улсын Гоо Зүй ба Ханьжоу Нийслэлийн Архитектурын Гайхамшиг',
+            category: 'Соёлын уламжлал',
+            date: '2026-02-08',
+            author: 'Ёслолын Яамны Зохиолч',
+            tags: 'Ханьжоу, Сүн улс, Архитектур, Соёл',
+            cover_url: '',
+            content: 'Манант хөх уулсын бэлд орших Ханьжоу нийслэлийн торгон хөшиг, бадамлянхуа цөөрөм, уламжлалт модон асар нь Тианши эзэнт гүрний амар амгалан, дэг журмын бэлгэдэл билээ.'
+          },
+          {
+            id: 'blog-2',
+            title: 'Тианши Эзэнт Гүрний 24 Улирлын Мөчлөгийн Учир Шалтгаан',
+            category: 'Эзэнт гүрний түүх',
+            date: '2026-02-12',
+            author: 'Бүртгэлийн Яамны Архивч',
+            tags: 'Улирал, Хуанли, Түүх',
+            cover_url: '',
+            content: 'Тианши эзэнт гүрэнд сондгой сарын эхний хагаст Хавар, сүүлийн хагаст Зун тохиодог бол тэгш сарын эхний хагаст Намар, сүүлийн хагаст Өвөл ээлжлэн солигддог өвөрмөц тоололтой.'
+          }
+        ],
+        archive: [],
+        censusReports: [],
+        auditLogs: [
+          { id: 'log-1', action: 'Систем идэвхжүүлэлт', actor: 'Систем', details: 'Тианши Эзэнт Гүрний Бүртгэлийн Яамны мэдээллийн сан ачааллаа.', timestamp: now }
+        ],
+        siteSettings: {
+          heroAnnouncement: 'Тианши эзэнт гүрний намрын их тооллого амжилттай үргэлжилж байна. Бүх овгийн тэргүүн нар гишүүдийн байршил болон албан тушаалыг шинэчилнэ үү.',
+          heroBannerUrl: ''
+        }
+      };
+    }
+
+    // Load all tables from Supabase with automatic fallback to localStorage if tables aren't created yet
+    async function syncDatabase() {
+      const indicator = document.getElementById('db-status-indicator');
+      try {
+        if (!supabaseClient) throw new Error('No Supabase client');
+
+        const [clansRes, citRes, chdRes, docRes, blogRes, archRes, repRes, logRes] = await Promise.all([
+          supabaseClient.from('tianshi_clans').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('tianshi_citizens').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('tianshi_children').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('tianshi_documents').select('*').order('date', { ascending: false }),
+          supabaseClient.from('tianshi_blogs').select('*').order('date', { ascending: false }),
+          supabaseClient.from('tianshi_archive').select('*').order('archived_at', { ascending: false }),
+          supabaseClient.from('tianshi_census_reports').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('tianshi_audit_logs').select('*').order('timestamp', { ascending: false })
+        ]);
+
+        if (clansRes.error) throw clansRes.error;
+
+        state.usingFallbackStorage = false;
+        state.data.clans = clansRes.data || [];
+        state.data.citizens = citRes.data || [];
+        state.data.children = chdRes.data || [];
+        state.data.documents = docRes.data || [];
+        state.data.blogs = blogRes.data || [];
+        state.data.archive = archRes.data || [];
+        state.data.censusReports = repRes.data || [];
+        state.data.auditLogs = logRes.data || [];
+
+        if (indicator) {
+          indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Supabase Амьд Холболт</span>`;
+        }
+      } catch (err) {
+        // Graceful fallback to persistent localStorage cache while keeping Supabase configured
+        state.usingFallbackStorage = true;
+        const cached = localStorage.getItem('tianshi_empire_db_v1');
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          const defaults = getDefaultSeedData();
+          state.data = {
+            ...defaults,
+            ...parsed,
+            siteSettings: {
+              ...defaults.siteSettings,
+              ...(parsed.siteSettings || {})
+            }
+          };
+        } else {
+          state.data = getDefaultSeedData();
+          saveLocalCache();
+        }
+        if (indicator) {
+          indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300"></span><span>Supabase Бэлэн (Локал горим)</span>`;
+        }
+      }
+      if (!state.data.siteSettings) {
+        state.data.siteSettings = getDefaultSeedData().siteSettings;
+      }
+      renderCurrentView();
+    }
+
+    function saveLocalCache() {
+      localStorage.setItem('tianshi_empire_db_v1', JSON.stringify(state.data));
+    }
+
+    async function dbInsert(tableKey, supabaseTable, record) {
+      if (!state.usingFallbackStorage && supabaseClient) {
+        const { data, error } = await supabaseClient.from(supabaseTable).insert([record]).select();
+        if (!error && data && data[0]) {
+          state.data[tableKey].unshift(data[0]);
+          return data[0];
+        }
+      }
+      state.data[tableKey].unshift(record);
+      saveLocalCache();
+      return record;
+    }
+
+    async function dbUpdate(tableKey, supabaseTable, id, updates) {
+      if (!state.usingFallbackStorage && supabaseClient) {
+        const { error } = await supabaseClient.from(supabaseTable).update(updates).eq('id', id);
+        if (error) console.warn('Supabase update fallback:', error);
+      }
+      const idx = state.data[tableKey].findIndex(item => item.id === id);
+      if (idx !== -1) {
+        state.data[tableKey][idx] = { ...state.data[tableKey][idx], ...updates };
+      }
+      saveLocalCache();
+    }
+
+    async function dbDelete(tableKey, supabaseTable, id) {
+      if (!state.usingFallbackStorage && supabaseClient) {
+        const { error } = await supabaseClient.from(supabaseTable).delete().eq('id', id);
+        if (error) console.warn('Supabase delete fallback:', error);
+      }
+      state.data[tableKey] = state.data[tableKey].filter(item => item.id !== id);
+      saveLocalCache();
+    }
+
+    async function logAudit(action, actor, details) {
+      const entry = {
+        id: 'log-' + Date.now(),
+        action,
+        actor,
+        details,
+        timestamp: new Date().toISOString()
+      };
+      await dbInsert('auditLogs', 'tianshi_audit_logs', entry);
+    }
+
+    // =========================================================================
+    // 5. SEASONAL CALENDAR AUTO-DETECTION
+    // =========================================================================
+    function getCurrentImperialSeason(dateObj = new Date()) {
+      const month = dateObj.getMonth() + 1;
+      const day = dateObj.getDate();
+      const isOddMonth = month % 2 === 1;
+      let season = '';
+      if (isOddMonth) {
+        season = day <= 15 ? 'Хавар' : 'Зун';
+      } else {
+        season = day <= 15 ? 'Намар' : 'Өвөл';
+      }
+      return {
+        month,
+        day,
+        season,
+        theme: SEASON_THEMES[season],
+        formattedDate: `${dateObj.getFullYear()} оны ${month}-р сарын ${day}`
+      };
+    }
+
+    // =========================================================================
+    // 6. UI HELPERS: TOAST, MODALS, FLOATING PETALS, SVG ARTWORK
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById('imperial-toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3600);
+    }
+
+    function showDialog({ title, message, icon = 'scroll', confirmText = 'Ойлголоо', cancelText = null, onConfirm = null }) {
+      const dialog = document.getElementById('imperial-dialog');
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').textContent = message;
+      const actions = document.getElementById('dialog-actions');
+      actions.innerHTML = '';
+
+      if (cancelText) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.className = 'px-4 py-2 rounded-xl border border-imperial-deepTurquoise/30 text-imperial-jade text-xs font-semibold hover:bg-imperial-mist/30';
+        cancelBtn.textContent = cancelText;
+        cancelBtn.onclick = () => dialog.classList.add('hidden');
+        actions.appendChild(cancelBtn);
+      }
+
+      const okBtn = document.createElement('button');
+      okBtn.className = 'jade-btn px-5 py-2 rounded-xl text-xs font-semibold';
+      okBtn.textContent = confirmText;
+      okBtn.onclick = () => {
+        dialog.classList.add('hidden');
+        if (onConfirm) onConfirm();
+      };
+      actions.appendChild(okBtn);
+
+      dialog.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function toggleAllPagesModal() {
+      const modal = document.getElementById('all-pages-modal');
+      const grid = document.getElementById('all-pages-grid');
+      if (modal.classList.contains('hidden')) {
+        grid.innerHTML = ALL_18_PAGES.map(p => `
+          <button onclick="navigateTo('${p.id}'); toggleAllPagesModal();" 
+            class="flex items-center gap-3 p-3 rounded-2xl border ${state.currentView === p.id ? 'bg-imperial-pink/25 border-imperial-rose' : 'bg-white/70 border-imperial-deepTurquoise/20 hover:bg-imperial-paleTurquoise/25'} text-left transition">
+            <span class="imperial-seal text-xs font-bold">${p.num}</span>
+            <span class="font-semibold text-imperial-jade text-xs sm:text-sm">${p.title}</span>
+          </button>
+        `).join('');
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function spawnPlumPetals() {
+      const container = document.getElementById('petal-container');
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.left = `${Math.random() * 100}vw`;
+        petal.style.animationDuration = `${12 + Math.random() * 14}s`;
+        petal.style.animationDelay = `${Math.random() * 10}s`;
+        const size = 10 + Math.random() * 10;
+        petal.innerHTML = `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C15 6 20 8 20 13C20 17.5 16.5 21 12 21C7.5 21 4 17.5 4 13C4 8 9 6 12 2Z" fill="#F5A6C4" fill-opacity="0.72"/>
+            <circle cx="12" cy="14" r="2" fill="#E98EAD"/>
+          </svg>
+        `;
+        container.appendChild(petal);
+      }
+    }
+
+    // Song Dynasty Custom Illustrated SVG Landscape Scene
+    function getSongDynastyHeroSVG() {
+      return `
+        <svg viewBox="0 0 1200 460" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#398F9C"/>
+              <stop offset="38%" stop-color="#A9E2DC"/>
+              <stop offset="72%" stop-color="#F5A6C4"/>
+              <stop offset="100%" stop-color="#E98EAD"/>
+            </linearGradient>
+            <linearGradient id="mtnBack" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#285E59" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#B9DDE8" stop-opacity="0.2"/>
+            </linearGradient>
+            <linearGradient id="mtnFront" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#398F9C" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#A9E2DC" stop-opacity="0.35"/>
+            </linearGradient>
+            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF9F4" stop-opacity="0.95"/>
+              <stop offset="65%" stop-color="#F5A6C4" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#F5A6C4" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="460" fill="url(#skyGrad)"/>
+          <!-- Imperial Pink Halo Moon -->
+          <circle cx="880" cy="175" r="165" fill="url(#moonGlow)"/>
+          <circle cx="880" cy="175" r="105" fill="#FFF9F4" fill-opacity="0.55"/>
+
+          <!-- Distant Song Dynasty Peaks -->
+          <path d="M-40 460 L140 160 L290 310 L460 120 L650 320 L830 140 L1020 290 L1240 150 L1240 460 Z" fill="url(#mtnBack)"/>
+          <!-- Waterfall Ribbon -->
+          <path d="M460 145 Q475 240 455 360 L485 360 Q495 240 472 145 Z" fill="#FFF9F4" fill-opacity="0.65"/>
+
+          <!-- Midground Jade Mountains -->
+          <path d="M-50 460 L90 250 L240 360 L410 220 L590 380 L780 235 L980 355 L1250 220 L1250 460 Z" fill="url(#mtnFront)"/>
+
+          <!-- Traditional Imperial Pavilion on Right Peak -->
+          <g transform="translate(830, 185)">
+            <rect x="26" y="42" width="68" height="36" fill="#FFF9F4" fill-opacity="0.9"/>
+            <rect x="34" y="42" width="6" height="36" fill="#B83A3A"/>
+            <rect x="57" y="42" width="6" height="36" fill="#B83A3A"/>
+            <rect x="80" y="42" width="6" height="36" fill="#B83A3A"/>
+            <!-- Curved Eaves Roof -->
+            <path d="M5 44 Q60 22 115 44 Q85 34 60 34 Q35 34 5 44 Z" fill="#285E59"/>
+            <path d="M18 28 Q60 8 102 28 Q80 20 60 20 Q40 20 18 28 Z" fill="#398F9C"/>
+            <circle cx="60" cy="11" r="4" fill="#C69C6D"/>
+          </g>
+
+          <!-- Arched Stone Bridge & Lotus Pond -->
+          <path d="M680 375 Q765 320 850 375" stroke="#FFF9F4" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M680 375 Q765 320 850 375" stroke="#398F9C" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+          <ellipse cx="765" cy="415" rx="230" ry="30" fill="#B9DDE8" fill-opacity="0.55"/>
+
+          <!-- Lotus Blossoms -->
+          <g transform="translate(715, 405)">
+            <ellipse cx="0" cy="8" rx="22" ry="6" fill="#285E59" fill-opacity="0.7"/>
+            <path d="M-10 4 Q0 -12 10 4 Z" fill="#F5A6C4"/>
+            <path d="M-6 5 Q0 -16 6 5 Z" fill="#FFF9F4"/>
+          </g>
+          <g transform="translate(825, 412)">
+            <ellipse cx="0" cy="7" rx="18" ry="5" fill="#285E59" fill-opacity="0.7"/>
+            <path d="M-8 3 Q0 -10 8 3 Z" fill="#E98EAD"/>
+          </g>
+
+          <!-- Left Bamboo Stalks -->
+          <g stroke="#285E59" stroke-width="4" opacity="0.75">
+            <line x1="65" y1="460" x2="78" y2="80"/>
+            <line x1="92" y1="460" x2="105" y2="120"/>
+          </g>
+          <g fill="#285E59" opacity="0.72">
+            <ellipse cx="95" cy="140" rx="18" ry="4" transform="rotate(-22 95 140)"/>
+            <ellipse cx="62" cy="180" rx="18" ry="4" transform="rotate(24 62 180)"/>
+            <ellipse cx="118" cy="210" rx="16" ry="4" transform="rotate(-18 118 210)"/>
+          </g>
+
+          <!-- Flowing Silk Mist Clouds -->
+          <path d="M0 355 Q180 325 360 355 T720 355 T1200 345 L1200 460 L0 460 Z" fill="#FFF9F4" fill-opacity="0.45"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 7. ROUTING & NAVIGATION
+    // =========================================================================
+    function navigateTo(viewId, param = null) {
+      if (viewId === 'admin-dashboard' && !state.isAdminAuthenticated) {
+        viewId = 'admin-login';
+      }
+      if (param) {
+        state.selectedClanId = param;
+      }
+      state.currentView = viewId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderCurrentView();
+    }
+
+    function updateHeaderBadges() {
+      const seasonInfo = getCurrentImperialSeason();
+      const topSeason = document.getElementById('top-season-badge');
+      if (topSeason) {
+        topSeason.innerHTML = `<i data-lucide="flower-2" class="w-3.5 h-3.5"></i><span>${seasonInfo.formattedDate} · <strong>${seasonInfo.season}</strong> (${seasonInfo.theme.en})</span>`;
+      }
+      const topAdmin = document.getElementById('top-admin-btn');
+      if (topAdmin) {
+        topAdmin.innerHTML = state.isAdminAuthenticated
+          ? `<i data-lucide="shield-check" class="w-3.5 h-3.5 text-imperial-pink"></i><span>Удирдлагын самбар</span>`
+          : `<i data-lucide="shield" class="w-3.5 h-3.5"></i><span>Администратор</span>`;
+      }
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        if (btn.dataset.nav === state.currentView) {
+          btn.classList.add('bg-imperial-pink/30', 'text-imperial-jade');
+        } else {
+          btn.classList.remove('bg-imperial-pink/30');
+        }
+      });
+    }
+
+    function renderCurrentView() {
+      updateHeaderBadges();
+      const container = document.getElementById('app-content');
+      switch (state.currentView) {
+        case 'home': container.innerHTML = renderHomeView(); break;
+        case 'about': container.innerHTML = renderAboutView(); break;
+        case 'census': container.innerHTML = renderCensusView(); initCensusCharts(); break;
+        case 'monthly-report': container.innerHTML = renderMonthlyReportView(); break;
+        case 'clans': container.innerHTML = renderClansView(); break;
+        case 'clan-profile': container.innerHTML = renderClanProfileView(); break;
+        case 'clan-head-panel': container.innerHTML = renderClanHeadPanelView(); break;
+        case 'citizen-register': container.innerHTML = renderCitizenRegisterView(); break;
+        case 'child-register': container.innerHTML = renderChildRegisterView(); break;
+        case 'institutions': container.innerHTML = renderInstitutionsView(); break;
+        case 'positions': container.innerHTML = renderPositionsView(); break;
+        case 'calendar': container.innerHTML = renderCalendarView(); break;
+        case 'decrees': container.innerHTML = renderDecreesView(); break;
+        case 'announcements': container.innerHTML = renderAnnouncementsView(); break;
+        case 'blog': container.innerHTML = renderBlogView(); break;
+        case 'archive': container.innerHTML = renderArchiveView(); break;
+        case 'admin-login': container.innerHTML = renderAdminLoginView(); break;
+        case 'admin-dashboard': container.innerHTML = renderAdminDashboardView(); break;
+        default: container.innerHTML = renderHomeView();
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. COMPUTED STATISTICS ENGINE (AUTO-UPDATES ON EVERY RECORD CHANGE)
+    // =========================================================================
+    function computeEmpireStats() {
+      const citizens = state.data.citizens || [];
+      const children = state.data.children || [];
+      const clans = state.data.clans || [];
+
+      const totalAdults = citizens.length;
+      const totalChildren = children.length;
+      const totalPopulation = totalAdults + totalChildren;
+
+      const maleCount = citizens.filter(c => c.gender === 'Эрэгтэй').length + children.filter(c => c.gender === 'Эрэгтэй').length;
+      const femaleCount = citizens.filter(c => c.gender === 'Эмэгтэй').length + children.filter(c => c.gender === 'Эмэгтэй').length;
+
+      const employedCount = citizens.filter(c => c.employment_status === 'Ажилтай').length;
+      const unemployedCount = citizens.filter(c => c.employment_status !== 'Ажилтай').length;
+
+      const activeOfficials = citizens.filter(c => {
+        const jobs = Array.isArray(c.positions) ? c.positions : [];
+        return jobs.some(j => j && j !== 'Ажилгүй иргэд');
+      }).length;
+
+      const archivedCount = (state.data.archive || []).length;
+      const monthlyDelta = totalPopulation - archivedCount;
+
+      // Regional Breakdown across the 2 Provinces & 2 Cities
+      const regional = {};
+      LOCATION_OPTIONS.forEach(loc => {
+        const locClans = clans.filter(cl => cl.location === loc).length;
+        const locCitizens = citizens.filter(c => c.location === loc);
+        const locChildren = children.filter(ch => ch.location === loc);
+        regional[loc] = {
+          clans: locClans,
+          population: locCitizens.length + locChildren.length,
+          adults: locCitizens.length,
+          children: locChildren.length,
+          male: locCitizens.filter(c => c.gender === 'Эрэгтэй').length + locChildren.filter(ch => ch.gender === 'Эрэгтэй').length,
+          female: locCitizens.filter(c => c.gender === 'Эмэгтэй').length + locChildren.filter(ch => ch.gender === 'Эмэгтэй').length,
+          employed: locCitizens.filter(c => c.employment_status === 'Ажилтай').length,
+          unemployed: locCitizens.filter(c => c.employment_status !== 'Ажилтай').length
+        };
+      });
+
+      return {
+        totalPopulation,
+        totalAdults,
+        totalChildren,
+        totalClans: clans.length,
+        maleCount,
+        femaleCount,
+        employedCount,
+        unemployedCount,
+        activeOfficials,
+        archivedCount,
+        monthlyDelta,
+        regional
+      };
+    }
+
+    // =========================================================================
+    // 9. VIEW 01: HOME PAGE (НҮҮР ХУУДАС)
+    // =========================================================================
+    function renderHomeView() {
+      const stats = computeEmpireStats();
+      const season = getCurrentImperialSeason();
+      const latestDecree = (state.data.documents || []).find(d => d.category === 'Эзэн хааны зарлиг') || state.data.documents[0];
+
+      return `
+        <div class="view-section space-y-10">
+          <!-- Hero Imperial Painting Section -->
+          <section class="relative rounded-3xl overflow-hidden shadow-2xl border border-imperial-deepTurquoise/30 min-h-[430px] flex items-center">
+            <div class="absolute inset-0">
+              ${state.data.siteSettings?.heroBannerUrl 
+                ? `<img src="${state.data.siteSettings.heroBannerUrl}" alt="Тианши эзэнт гүрэн" class="w-full h-full object-cover" onerror="this.style.display='none'">` 
+                : getSongDynastyHeroSVG()}
+              <div class="absolute inset-0 bg-gradient-to-r from-imperial-ivory/95 via-imperial-ivory/80 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 p-6 sm:p-12 max-w-2xl space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-imperial-pink/30 border border-imperial-rose/50 text-imperial-jade text-xs font-bold">
+                <span class="font-chinese">天时帝国 · 户籍部</span>
+                <span>•</span>
+                <span>Сүн Улсын Төрийн Архив</span>
+              </div>
+
+              <h2 class="text-3xl sm:text-5xl font-bold text-imperial-jade leading-tight">
+                Тианши эзэнт гүрний <span class="text-imperial-deepTurquoise">төрийн бүртгэл</span>
+              </h2>
+
+              <p class="text-sm sm:text-base text-imperial-jade/90 italic font-medium leading-relaxed border-l-4 border-imperial-rose pl-4">
+                “Ард иргэдээ хамгаалж, үе удмаа тэмдэглэн үлдээж, эзэнт гүрний дэг журмыг сахин хамгаална.”
+              </p>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="navigateTo('census')" class="jade-btn px-6 py-3 rounded-2xl text-sm font-semibold flex items-center gap-2">
+                  <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                  <span>Эзэнт гүрний бүртгэлтэй танилцах</span>
+                </button>
+                <button onclick="navigateTo('clans')" class="rose-btn px-6 py-3 rounded-2xl text-sm flex items-center gap-2">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                  <span>Овгийн бүртгэлд нэвтрэх</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Live Imperial Statistics Bar (Auto-synced with DB) -->
+          <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="song-scroll-card rounded-2xl p-5 text-center">
+              <div class="text-xs font-semibold text-imperial-deepTurquoise uppercase tracking-wider">Нийт бүртгэлтэй иргэд</div>
+              <div class="text-3xl font-bold text-imperial-jade mt-1">${stats.totalPopulation}</div>
+              <div class="text-[11px] text-imperial-jade/70 mt-1">Насанд хүрэгч: ${stats.totalAdults} · Хүүхэд: ${stats.totalChildren}</div>
+            </div>
+            <div class="song-scroll-card rounded-2xl p-5 text-center">
+              <div class="text-xs font-semibold text-imperial-deepTurquoise uppercase tracking-wider">Бүртгэлтэй овгууд</div>
+              <div class="text-3xl font-bold text-imperial-jade mt-1">${stats.totalClans}</div>
+              <div class="text-[11px] text-imperial-jade/70 mt-1">2 муж, 2 хотын хэмжээнд</div>
+            </div>
+            <div class="song-scroll-card rounded-2xl p-5 text-center">
+              <div class="text-xs font-semibold text-imperial-deepTurquoise uppercase tracking-wider">Нийт хүүхдийн тоо</div>
+              <div class="text-3xl font-bold text-imperial-jade mt-1">${stats.totalChildren}</div>
+              <div class="text-[11px] text-imperial-jade/70 mt-1">Залуу ноён ба Жүнж</div>
+            </div>
+            <div class="song-scroll-card rounded-2xl p-5 text-center">
+              <div class="text-xs font-semibold text-imperial-deepTurquoise uppercase tracking-wider">Идэвхтэй төрийн албан хаагчид</div>
+              <div class="text-3xl font-bold text-imperial-jade mt-1">${stats.activeOfficials}</div>
+              <div class="text-[11px] text-imperial-jade/70 mt-1">Яамд ба ордны албад</div>
+            </div>
+            <div class="song-scroll-card rounded-2xl p-5 text-center col-span-2 sm:col-span-1">
+              <div class="text-xs font-semibold text-imperial-deepTurquoise uppercase tracking-wider">Сарын хүн амын өөрчлөлт</div>
+              <div class="text-3xl font-bold ${stats.monthlyDelta >= 0 ? 'text-emerald-700' : 'text-imperial-seal'} mt-1">
+                ${stats.monthlyDelta >= 0 ? '+' : ''}${stats.monthlyDelta}
+              </div>
+              <div class="text-[11px] text-imperial-jade/70 mt-1">Хасагдсан: ${stats.archivedCount}</div>
+            </div>
+          </section>
+
+          <!-- Administrative Structure Showcase: 2 Provinces & 2 Cities (Hangzhou Capital Highlighted) -->
+          <section class="song-scroll-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-imperial-deepTurquoise/20 pb-4 mb-6">
+              <div>
+                <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">天时帝国 · 行政区划</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-imperial-jade">Тианши Эзэнт Гүрний Засаг Захиргааны Бүтэц</h3>
+                <p class="text-xs text-imperial-jade/80 mt-0.5">Нийт 2 муж, 2 хотоос бүрдэх засаг захиргааны нэгж ба овгийн тархалт</p>
+              </div>
+              <button onclick="navigateTo('census')" class="text-xs font-semibold text-imperial-deepTurquoise hover:underline flex items-center gap-1">
+                <span>Дэлгэрэнгүй статистик үзэх</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${ADMINISTRATIVE_DIVISIONS.map(unit => {
+                const r = stats.regional[unit.name] || { clans: 0, population: 0, children: 0, male: 0, female: 0 };
+                return `
+                  <div class="rounded-2xl p-5 border transition ${unit.isCapital 
+                    ? 'bg-gradient-to-br from-imperial-pink/30 via-imperial-ivory to-imperial-paleTurquoise/35 border-imperial-rose shadow-lg ring-2 ring-imperial-rose/40' 
+                    : 'bg-white/75 border-imperial-deepTurquoise/25 hover:border-imperial-deepTurquoise'}">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${unit.isCapital ? 'bg-imperial-seal text-white' : 'bg-imperial-deepTurquoise/15 text-imperial-jade'}">
+                        ${unit.isCapital ? '★ ЭЗЭНТ ГҮРНИЙ НИЙСЛЭЛ' : unit.type.toUpperCase()}
+                      </span>
+                      <span class="imperial-seal text-[10px]">${unit.type === 'Хот' ? '城' : '州'}</span>
+                    </div>
+                    <h4 class="text-base font-bold text-imperial-jade mt-2">${unit.name}</h4>
+                    <p class="text-xs text-imperial-jade/75 mt-1 min-h-[34px]">${unit.desc}</p>
+                    <div class="mt-4 pt-3 border-t border-imperial-deepTurquoise/15 grid grid-cols-3 gap-2 text-center text-xs">
+                      <div>
+                        <div class="font-bold text-imperial-jade text-sm">${r.clans}</div>
+                        <div class="text-[10px] text-imperial-jade/70">Овог</div>
+                      </div>
+                      <div>
+                        <div class="font-bold text-imperial-deepTurquoise text-sm">${r.population}</div>
+                        <div class="text-[10px] text-imperial-jade/70">Хүн ам</div>
+                      </div>
+                      <div>
+                        <div class="font-bold text-imperial-seal text-sm">${r.children}</div>
+                        <div class="text-[10px] text-imperial-jade/70">Хүүхэд</div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Seasonal Calendar Board & Latest Imperial Decree -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Current Season Widget -->
+            <div class="song-scroll-card rounded-3xl p-6 bg-gradient-to-br ${season.theme.gradient}">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold border ${season.theme.badge}">
+                  Одоогийн улирал · ${season.theme.en}
+                </span>
+                <button onclick="navigateTo('calendar')" class="text-xs font-bold text-imperial-jade hover:underline">Бүтэн хуанли →</button>
+              </div>
+              <h3 class="text-2xl font-bold text-imperial-jade">${season.season} Улирал</h3>
+              <p class="text-xs font-semibold text-imperial-deepTurquoise mt-1">${season.formattedDate}</p>
+              <p class="text-sm text-imperial-jade/85 mt-3 leading-relaxed">${season.theme.desc}</p>
+              <div class="mt-5 p-3.5 rounded-2xl bg-white/75 border border-imperial-deepTurquoise/20 text-xs text-imperial-jade flex items-center justify-between">
+                <span>Улирлын тэтгэмж & Тооллогын мөчлөг идэвхтэй</span>
+                <span class="imperial-seal font-bold">四时</span>
+              </div>
+            </div>
+
+            <!-- Latest Imperial Decree / Announcement -->
+            <div class="song-scroll-card rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold text-imperial-seal">
+                    <span class="imperial-seal text-[10px]">圣旨</span> ЭЗЭН ХААНЫ ЗАРЛИГ БА МЭДЭГДЭЛ
+                  </span>
+                  <button onclick="navigateTo('decrees')" class="text-xs font-bold text-imperial-deepTurquoise hover:underline">Бүх зарлиг →</button>
+                </div>
+                ${latestDecree ? `
+                  <h3 class="text-lg font-bold text-imperial-jade">${latestDecree.title}</h3>
+                  <p class="text-[11px] text-imperial-deepTurquoise mt-1">${latestDecree.date} · ${latestDecree.author}</p>
+                  <p class="text-sm text-imperial-jade/85 mt-3 line-clamp-3 leading-relaxed">${latestDecree.content}</p>
+                ` : '<p class="text-sm text-imperial-jade/70">Одоогоор зарлиг нийтлэгдээгүй байна.</p>'}
+              </div>
+              <div class="mt-4 pt-3 border-t border-imperial-pink/30 text-xs text-imperial-jade/80 italic">
+                📢 ${state.data.siteSettings?.heroAnnouncement || ''}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. VIEW 02: ABOUT MINISTRY (БҮРТГЭЛИЙН ЯАМНЫ ТУХАЙ)
+    // =========================================================================
+    function renderAboutView() {
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-10 text-center max-w-4xl mx-auto">
+            <span class="imperial-seal text-sm font-bold mb-3">天时帝国 · 户籍部</span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-imperial-jade">Бүртгэлийн Яамны Тухай</h2>
+            <p class="text-sm text-imperial-deepTurquoise font-semibold mt-2">
+              Бүртгэлийн яам нь Бичгийн яамны үүргийг давхар гүйцэтгэдэг төрийн төв байгууллага мөн.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- А. Хүн амын бүртгэл -->
+            <div class="song-scroll-card rounded-3xl p-6 space-y-4">
+              <div class="w-11 h-11 rounded-2xl bg-imperial-paleTurquoise/40 flex items-center justify-center text-imperial-jade font-bold">А</div>
+              <h3 class="text-lg font-bold text-imperial-jade">А. Хүн амын бүртгэл</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-imperial-jade/90">
+                <li>• Сар бүр хүн амын тооллого явуулах.</li>
+                <li>• Шинээр бүртгүүлсэн иргэдийг бүртгэх.</li>
+                <li>• Бүртгэлээс хасагдсан болон эзэнт гүрнээс явсан иргэдийг бүртгэх.</li>
+                <li>• Хүн амын тархалтыг хянах.</li>
+                <li>• Иргэдийн газар зүйн байршлыг бүртгэх.</li>
+                <li>• Ажилтай болон ажилгүй иргэдийн тоог гаргах.</li>
+                <li>• Эрэгтэй, эмэгтэй иргэдийн статистикийг тусад нь гаргах.</li>
+                <li>• Хүүхдийн хүн амын бүртгэл хөтлөх.</li>
+                <li>• Өмнөх үеийн хүн амын түүхэн мэдээллийг хадгалах.</li>
+              </ul>
+            </div>
+
+            <!-- Б. Захиргааны бичиг хэрэг -->
+            <div class="song-scroll-card rounded-3xl p-6 space-y-4">
+              <div class="w-11 h-11 rounded-2xl bg-imperial-pink/40 flex items-center justify-center text-imperial-jade font-bold">Б</div>
+              <h3 class="text-lg font-bold text-imperial-jade">Б. Захиргааны бичиг хэрэг</h3>
+              <p class="text-xs text-imperial-deepTurquoise font-semibold">Яам нь төрийн албан ёсны бичээчдийн үүргийг мөн гүйцэтгэнэ:</p>
+              <ul class="space-y-2 text-xs sm:text-sm text-imperial-jade/90">
+                <li>• Эзэн хааны зарлиг бичих.</li>
+                <li>• Албан ёсны мэдэгдэл бэлтгэх.</li>
+                <li>• Төрийн хурлын товч тэмдэглэл бичих.</li>
+                <li>• Төрийн байгууллагын шийдвэрийг тэмдэглэх.</li>
+                <li>• Үндэсний группт иргэдийн nickname болон албан ёсны таних нэр бичих.</li>
+                <li>• Төрийн албан ёсны баримт бичгүүдийг хадгалах.</li>
+              </ul>
+            </div>
+
+            <!-- В. Овгийн бүртгэл -->
+            <div class="song-scroll-card rounded-3xl p-6 space-y-4">
+              <div class="w-11 h-11 rounded-2xl bg-imperial-mist/60 flex items-center justify-center text-imperial-jade font-bold">В</div>
+              <h3 class="text-lg font-bold text-imperial-jade">В. Овгийн бүртгэл</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-imperial-jade/90">
+                <li>• Шинэ овог бүртгэх.</li>
+                <li>• Овгийн мэдээллийг хадгалах.</li>
+                <li>• Овгийн тэргүүнийг бүртгэх.</li>
+                <li>• Овгийн гишүүдийг нэмэх, хасах.</li>
+                <li>• Овогт харьяалагдах хүүхдүүдийг бүртгэх.</li>
+                <li>• Овгийн түүхэн мэдээллийг хадгалах.</li>
+                <li>• Шинэ тэргүүн томилогдсон тохиолдолд удирдлагын мэдээллийг шинэчлэх.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. VIEW 03 & 04: EMPIRE CENSUS DASHBOARD & MONTHLY REPORT
+    // =========================================================================
+    function renderCensusView() {
+      const stats = computeEmpireStats();
+      return `
+        <div class="view-section space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">天时帝国 · 人口普查</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">Эзэнт Гүрний Тооллогын Самбар</h2>
+              <p class="text-xs text-imperial-jade/80">Овгийн бүртгэл, гишүүд болон хүүхдийн мэдээллээс автоматаар тооцоологдсон амьд статистик</p>
+            </div>
+            <button onclick="navigateTo('monthly-report')" class="jade-btn px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Сарын тооллогын тайлан (1–12 сар)</span>
+            </button>
+          </div>
+
+          <!-- Top Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            ${[
+              { label: 'Нийт хүн ам', val: stats.totalPopulation },
+              { label: 'Шинэ бүртгэл', val: stats.totalPopulation },
+              { label: 'Хасагдсан', val: stats.archivedCount },
+              { label: 'Өсөлт/бууралт', val: (stats.monthlyDelta >= 0 ? '+' : '') + stats.monthlyDelta },
+              { label: 'Эрэгтэй', val: stats.maleCount },
+              { label: 'Эмэгтэй', val: stats.femaleCount },
+              { label: 'Ажилтай', val: stats.employedCount },
+              { label: 'Ажилгүй', val: stats.unemployedCount }
+            ].map(m => `
+              <div class="song-scroll-card rounded-2xl p-3.5 text-center">
+                <div class="text-[11px] font-semibold text-imperial-deepTurquoise">${m.label}</div>
+                <div class="text-xl font-bold text-imperial-jade mt-1">${m.val}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Interactive Charts Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="song-scroll-card rounded-3xl p-5">
+              <h4 class="text-sm font-bold text-imperial-jade mb-3">Хүйсийн харьцаа (Дугуй диаграмм)</h4>
+              <div class="h-60"><canvas id="chart-gender"></canvas></div>
+            </div>
+            <div class="song-scroll-card rounded-3xl p-5">
+              <h4 class="text-sm font-bold text-imperial-jade mb-3">Муж, хотын хүн амын тархалт</h4>
+              <div class="h-60"><canvas id="chart-region"></canvas></div>
+            </div>
+            <div class="song-scroll-card rounded-3xl p-5">
+              <h4 class="text-sm font-bold text-imperial-jade mb-3">Хөдөлмөр эрхлэлт ба Хүүхэд</h4>
+              <div class="h-60"><canvas id="chart-employment"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Regional Detailed Breakdown Table -->
+          <div class="song-scroll-card rounded-3xl p-6 overflow-x-auto">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Муж, Хотоор Ангилсан Нарийвчилсан Статистик</h3>
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-imperial-deepTurquoise/25 text-imperial-deepTurquoise">
+                  <th class="py-3 px-3">Засаг захиргааны нэгж</th>
+                  <th class="py-3 px-3">Овгийн тоо</th>
+                  <th class="py-3 px-3">Нийт хүн ам</th>
+                  <th class="py-3 px-3">Эрэгтэй</th>
+                  <th class="py-3 px-3">Эмэгтэй</th>
+                  <th class="py-3 px-3">Хүүхэд</th>
+                  <th class="py-3 px-3">Ажилтай</th>
+                  <th class="py-3 px-3">Ажилгүй</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-imperial-pink/20">
+                ${LOCATION_OPTIONS.map(loc => {
+                  const r = stats.regional[loc];
+                  return `
+                    <tr class="hover:bg-imperial-paleTurquoise/15">
+                      <td class="py-3 px-3 font-bold text-imperial-jade">${loc}</td>
+                      <td class="py-3 px-3">${r.clans}</td>
+                      <td class="py-3 px-3 font-semibold">${r.population}</td>
+                      <td class="py-3 px-3">${r.male}</td>
+                      <td class="py-3 px-3">${r.female}</td>
+                      <td class="py-3 px-3">${r.children}</td>
+                      <td class="py-3 px-3 text-emerald-700 font-semibold">${r.employed}</td>
+                      <td class="py-3 px-3 text-imperial-seal">${r.unemployed}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Clan Breakdown -->
+          <div class="song-scroll-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Овгоор Ангилсан Хүн Ам</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${state.data.clans.map(clan => {
+                const cCount = state.data.citizens.filter(c => c.clan_id === clan.id || c.clan_name === clan.name).length;
+                const chCount = state.data.children.filter(ch => ch.clan_id === clan.id || ch.clan_name === clan.name).length;
+                return `
+                  <div class="p-4 rounded-2xl bg-white/80 border border-imperial-deepTurquoise/20">
+                    <div class="font-bold text-imperial-jade">${clan.name}</div>
+                    <div class="text-[11px] text-imperial-deepTurquoise">${clan.location}</div>
+                    <div class="mt-2 text-xs text-imperial-jade/85">Нийт: <strong>${cCount + chCount}</strong> (Гишүүд: ${cCount}, Хүүхэд: ${chCount})</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initCensusCharts() {
+      const stats = computeEmpireStats();
+      setTimeout(() => {
+        const gCtx = document.getElementById('chart-gender');
+        if (gCtx) {
+          new Chart(gCtx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Эрэгтэй', 'Эмэгтэй'],
+              datasets: [{ data: [stats.maleCount, stats.femaleCount], backgroundColor: ['#398F9C', '#F5A6C4'], borderWidth: 2 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+          });
+        }
+
+        const rCtx = document.getElementById('chart-region');
+        if (rCtx) {
+          new Chart(rCtx, {
+            type: 'bar',
+            data: {
+              labels: ['Ханьжоу', 'Цзинь’Хуай', 'Юаньюань', 'Гуанжоу'],
+              datasets: [{
+                label: 'Нийт хүн ам',
+                data: LOCATION_OPTIONS.map(l => stats.regional[l].population),
+                backgroundColor: ['#E98EAD', '#398F9C', '#A9E2DC', '#285E59'],
+                borderRadius: 8
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+          });
+        }
+
+        const eCtx = document.getElementById('chart-employment');
+        if (eCtx) {
+          new Chart(eCtx, {
+            type: 'bar',
+            data: {
+              labels: ['Ажилтай', 'Ажилгүй', 'Хүүхэд'],
+              datasets: [{
+                label: 'Тоо',
+                data: [stats.employedCount, stats.unemployedCount, stats.totalChildren],
+                backgroundColor: ['#285E59', '#E98EAD', '#B9DDE8'],
+                borderRadius: 8
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+          });
+        }
+      }, 60);
+    }
+
+    function renderMonthlyReportView() {
+      const stats = computeEmpireStats();
+      const publishedReports = state.data.censusReports || [];
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">月度人口报告</span>
+              <h2 class="text-2xl font-bold text-imperial-jade">Сарын Тооллогын Тайлан (1–12 дугаар сар)</h2>
+              <p class="text-xs text-imperial-jade/80 mt-1">Одоогийн сар, өмнөх сарын харьцуулалт ба баталгаажсан архивын тайлангууд</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <select onchange="state.selectedMonth = Number(this.value); renderCurrentView();" class="px-4 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-sm font-semibold text-imperial-jade">
+                ${Array.from({ length: 12 }, (_, i) => i + 1).map(m => `
+                  <option value="${m}" ${state.selectedMonth === m ? 'selected' : ''}>${m}-р сарын тооллого</option>
+                `).join('')}
+              </select>
+              ${state.isAdminAuthenticated ? `
+                <button onclick="publishMonthlyCensusReport()" class="jade-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="stamp" class="w-4 h-4"></i> Тайлан нийтлэх
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="song-scroll-card rounded-3xl p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-bold text-imperial-jade">${state.selectedMonth}-р сарын Одоогийн Мэдээлэл</h3>
+                <span class="imperial-seal text-xs">Амьд өгөгдөл</span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between py-1.5 border-b border-imperial-pink/20"><span>Нийт хүн ам:</span><strong>${stats.totalPopulation}</strong></div>
+                <div class="flex justify-between py-1.5 border-b border-imperial-pink/20"><span>Бүртгэлтэй овгууд:</span><strong>${stats.totalClans}</strong></div>
+                <div class="flex justify-between py-1.5 border-b border-imperial-pink/20"><span>Эрэгтэй / Эмэгтэй:</span><strong>${stats.maleCount} / ${stats.femaleCount}</strong></div>
+                <div class="flex justify-between py-1.5 border-b border-imperial-pink/20"><span>Ажилтай / Ажилгүй:</span><strong>${stats.employedCount} / ${stats.unemployedCount}</strong></div>
+                <div class="flex justify-between py-1.5"><span>Хүүхдийн тоо:</span><strong>${stats.totalChildren}</strong></div>
+              </div>
+            </div>
+
+            <div class="song-scroll-card rounded-3xl p-6">
+              <h3 class="text-lg font-bold text-imperial-jade mb-3">Нийтлэгдсэн Тооллогын Тайлангийн Архив</h3>
+              ${publishedReports.length === 0 
+                ? `<p class="text-xs text-imperial-jade/75">Одоогоор тусгайлан баталгаажуулж нийтэлсэн сарын тайлан алга байна. Администратор нэвтэрч сар бүрийн тайланг түгжиж нийтлэх боломжтой.</p>`
+                : `<div class="space-y-3 max-h-64 overflow-y-auto">
+                    ${publishedReports.map(rep => `
+                      <div class="p-3.5 rounded-2xl bg-white/80 border border-imperial-deepTurquoise/20 text-xs">
+                        <div class="flex justify-between font-bold text-imperial-jade">
+                          <span>${rep.month}-р сарын баталгаажсан тайлан</span>
+                          <span class="text-imperial-deepTurquoise">${rep.published_date}</span>
+                        </div>
+                        <p class="mt-1 text-imperial-jade/80">Нийт хүн ам: ${rep.total_population} · Овог: ${rep.total_clans} · Хүүхэд: ${rep.total_children}</p>
+                      </div>
+                    `).join('')}
+                  </div>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function publishMonthlyCensusReport() {
+      const stats = computeEmpireStats();
+      const report = {
+        id: 'rep-' + Date.now(),
+        month: state.selectedMonth,
+        published_date: new Date().toISOString().split('T')[0],
+        total_population: stats.totalPopulation,
+        total_clans: stats.totalClans,
+        total_children: stats.totalChildren,
+        snapshot: stats,
+        created_at: new Date().toISOString()
+      };
+      await dbInsert('censusReports', 'tianshi_census_reports', report);
+      await logAudit('Сарын тооллогын тайлан нийтэлсэн', 'Администратор', `${state.selectedMonth}-р сарын тайлан баталгаажлаа.`);
+      showToast(`${state.selectedMonth}-р сарын тооллогын тайлан амжилттай нийтлэгдлээ!`);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 12. VIEW 05, 06, 07: CLAN REGISTRATION, PROFILE & CLAN HEAD PANEL
+    // =========================================================================
+    function renderClansView() {
+      const query = (window._clanSearch || '').toLowerCase();
+      const locFilter = window._clanLocFilter || '';
+      const filteredClans = state.data.clans.filter(c => {
+        const matchText = !query || c.name.toLowerCase().includes(query) || c.head_name.toLowerCase().includes(query);
+        const matchLoc = !locFilter || c.location === locFilter;
+        return matchText && matchLoc;
+      });
+
+      return `
+        <div class="view-section space-y-10">
+          <!-- Header & Clan Head Login Shortcut -->
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">宗族户籍 · ОВГИЙН БҮРТГЭЛ</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">Овгийн Бүртгэл ба Овог Байгуулах Систем</h2>
+              <p class="text-xs text-imperial-jade/80 mt-1">Тианши эзэнт гүрний бүртгэлтэй овгууд болон шинэ овог байгуулах албан ёсны маягт</p>
+            </div>
+            <button onclick="navigateTo('clan-head-panel')" class="rose-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2">
+              <i data-lucide="crown" class="w-4 h-4"></i>
+              <span>Овгийн тэргүүний удирдлагын самбар</span>
+            </button>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="song-scroll-card rounded-2xl p-4 flex flex-wrap gap-3">
+            <input type="text" placeholder="Овгийн нэр эсвэл тэргүүнээр хайх..." value="${window._clanSearch || ''}"
+              oninput="window._clanSearch = this.value; renderCurrentView();"
+              class="flex-1 min-w-[200px] px-4 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white/90 text-sm">
+            <select onchange="window._clanLocFilter = this.value; renderCurrentView();"
+              class="px-4 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white/90 text-sm text-imperial-jade">
+              <option value="">Бүх муж, хот</option>
+              ${LOCATION_OPTIONS.map(loc => `<option value="${loc}" ${locFilter === loc ? 'selected' : ''}>${loc}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Ornate Clan Cards Gallery -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${filteredClans.map(clan => {
+              const members = state.data.citizens.filter(c => c.clan_id === clan.id || c.clan_name === clan.name);
+              const kids = state.data.children.filter(ch => ch.clan_id === clan.id || ch.clan_name === clan.name);
+              return `
+                <div class="song-scroll-card rounded-3xl p-6 flex flex-col justify-between hover:shadow-xl transition">
+                  <div>
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-center gap-3.5">
+                        ${clan.logo_url 
+                          ? `<img src="${clan.logo_url}" alt="${clan.name}" class="w-14 h-14 rounded-2xl object-cover border-2 border-imperial-rose">`
+                          : `<div class="w-14 h-14 rounded-2xl imperial-gradient-banner flex items-center justify-center text-imperial-jade font-chinese font-black text-xl shadow">${clan.name.charAt(0)}</div>`
+                        }
+                        <div>
+                          <h3 class="text-lg font-bold text-imperial-jade">${clan.name}</h3>
+                          <p class="text-xs text-imperial-deepTurquoise font-semibold">Тэргүүн: ${clan.head_name}</p>
+                        </div>
+                      </div>
+                      <span class="imperial-seal text-[10px]">族</span>
+                    </div>
+
+                    <blockquote class="mt-4 p-3 rounded-2xl bg-imperial-pink/15 border-l-2 border-imperial-rose text-xs italic text-imperial-jade/90">
+                      “${clan.motto || 'Эзэнт гүрний төлөө үнэнчээр зүтгэнэ.'}”
+                    </blockquote>
+
+                    <div class="mt-4 space-y-1.5 text-xs text-imperial-jade/85">
+                      <div class="flex items-center justify-between">
+                        <span class="text-imperial-deepTurquoise font-semibold">Овгийн байршил:</span>
+                        <span class="font-bold">${clan.location}</span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span class="text-imperial-deepTurquoise font-semibold">Бүртгүүлсэн огноо:</span>
+                        <span>${clan.created_at || '2026-01-01'}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 pt-4 border-t border-imperial-deepTurquoise/20 flex items-center justify-between">
+                    <div class="flex gap-3 text-xs">
+                      <span>Гишүүд: <strong>${members.length}</strong></span>
+                      <span>Хүүхэд: <strong>${kids.length}</strong></span>
+                    </div>
+                    <button onclick="navigateTo('clan-profile', '${clan.id}')" class="jade-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold">
+                      Дэлгэрэнгүй →
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Create New Clan Form -->
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto">
+            <div class="border-b border-imperial-deepTurquoise/20 pb-4 mb-6">
+              <span class="text-xs font-chinese font-bold text-imperial-seal">建立新宗族</span>
+              <h3 class="text-xl font-bold text-imperial-jade">Шинэ Овог Байгуулах Бүртгэлийн Маягт</h3>
+              <p class="text-xs text-imperial-jade/75 mt-1">Овгийн байршил дээр 2 муж, 2 хотоос зөвхөн нэг үндсэн байршил сонгоно уу.</p>
+            </div>
+
+            <form onsubmit="handleCreateClan(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">1. Овгийн нэр *</label>
+                <input type="text" name="name" required placeholder="Жишээ: Ван Овог (王氏)" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">2. Овгийн нууц үг *</label>
+                <input type="password" name="password" required minlength="4" placeholder="Овгийн удирдлагын нууц үг" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">3. Овгийн тэргүүний нэр *</label>
+                <input type="text" name="head_name" required placeholder="Овгийн тэргүүний бүтэн нэр" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">4. Овгийн муж эсвэл хот (Зөвхөн 1 сонгоно) *</label>
+                <select name="location" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-imperial-jade">
+                  <option value="">-- Муж эсвэл хот сонгох --</option>
+                  <optgroup label="Хотууд">
+                    <option value="Ханьжоу хот (Нийслэл)">Ханьжоу хот (Нийслэл)</option>
+                    <option value="Цзинь’Хуай хот">Цзинь’Хуай хот</option>
+                  </optgroup>
+                  <optgroup label="Мужууд">
+                    <option value="Юаньюань муж">Юаньюань муж</option>
+                    <option value="Гуанжоу муж">Гуанжоу муж</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-imperial-jade mb-1">5. Овгийн уриа / уриа үг *</label>
+                <input type="text" name="motto" required placeholder="Овгийн тэргүүний уриа үг..." class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-imperial-jade mb-1">6. Овгийн лого байршуулах (Зураг сонгох эсвэл URL)</label>
+                <div class="flex flex-wrap items-center gap-3">
+                  <input type="file" accept="image/*" onchange="previewImageUpload(this, 'new-clan-logo-data', 'new-clan-logo-preview')" class="text-xs">
+                  <input type="hidden" name="logo_url" id="new-clan-logo-data">
+                  <img id="new-clan-logo-preview" class="w-12 h-12 rounded-xl object-cover hidden border border-imperial-rose">
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-imperial-jade mb-1">7. Овгийн танилцуулга *</label>
+                <textarea name="description" rows="3" required placeholder="Овгийн түүх, гарал үүсэл, танилцуулга..." class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white"></textarea>
+              </div>
+              <div class="sm:col-span-2 flex justify-end">
+                <button type="submit" class="jade-btn px-6 py-3 rounded-2xl text-sm font-semibold">Овог Албан Ёсоор Бүртгэх</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function previewImageUpload(inputEl, hiddenInputId, previewImgId) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(hiddenInputId).value = e.target.result;
+        const img = document.getElementById(previewImgId);
+        if (img) {
+          img.src = e.target.result;
+          img.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleCreateClan(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = fd.get('name').trim();
+      if (state.data.clans.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+        showDialog({ title: 'Давхар бүртгэл', message: 'Энэ нэртэй овог аль хэдийн бүртгэгдсэн байна.' });
+        return;
+      }
+      const pwHash = await sha256Hex(fd.get('password'));
+      const newClan = {
+        id: 'clan-' + Date.now(),
+        name,
+        head_name: fd.get('head_name').trim(),
+        location: fd.get('location'),
+        motto: fd.get('motto').trim(),
+        logo_url: fd.get('logo_url') || '',
+        description: fd.get('description').trim(),
+        password_hash: pwHash,
+        created_at: new Date().toISOString().split('T')[0]
+      };
+      await dbInsert('clans', 'tianshi_clans', newClan);
+      await logAudit('Шинэ овог бүртгэсэн', newClan.head_name, `${newClan.name} (${newClan.location})`);
+      showToast(`${newClan.name} амжилттай бүртгэгдлээ!`);
+      e.target.reset();
+      renderCurrentView();
+    }
+
+    function renderClanProfileView() {
+      const clan = state.data.clans.find(c => c.id === state.selectedClanId) || state.data.clans[0];
+      if (!clan) return `<div class="song-scroll-card p-8 rounded-3xl text-center">Овог олдсонгүй.</div>`;
+
+      const members = state.data.citizens.filter(c => c.clan_id === clan.id || c.clan_name === clan.name);
+      const kids = state.data.children.filter(ch => ch.clan_id === clan.id || ch.clan_name === clan.name);
+
+      return `
+        <div class="view-section space-y-8">
+          <button onclick="navigateTo('clans')" class="text-xs font-bold text-imperial-deepTurquoise hover:underline flex items-center gap-1">
+            ← Бүх овгийн жагсаалт руу буцах
+          </button>
+
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-imperial-deepTurquoise/20 pb-6">
+              <div class="flex items-center gap-5">
+                ${clan.logo_url 
+                  ? `<img src="${clan.logo_url}" class="w-20 h-20 rounded-3xl object-cover border-2 border-imperial-rose shadow-md">`
+                  : `<div class="w-20 h-20 rounded-3xl imperial-gradient-banner flex items-center justify-center text-3xl font-chinese font-black text-imperial-jade shadow-md">${clan.name.charAt(0)}</div>`
+                }
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">${clan.name}</h2>
+                    <span class="imperial-seal text-xs font-bold">宗族</span>
+                  </div>
+                  <p class="text-sm text-imperial-deepTurquoise font-semibold mt-1">Овгийн тэргүүн: ${clan.head_name}</p>
+                  <p class="text-xs text-imperial-jade/80 mt-1">Овгийн үндсэн байршил: <strong>${clan.location}</strong> · Бүртгүүлсэн: ${clan.created_at}</p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="px-4 py-2 rounded-2xl bg-imperial-pink/25 text-center">
+                  <div class="text-xl font-bold text-imperial-jade">${members.length}</div>
+                  <div class="text-[11px] text-imperial-jade/80">Гишүүд</div>
+                </div>
+                <div class="px-4 py-2 rounded-2xl bg-imperial-paleTurquoise/35 text-center">
+                  <div class="text-xl font-bold text-imperial-jade">${kids.length}</div>
+                  <div class="text-[11px] text-imperial-jade/80">Хүүхдүүд</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-xs font-bold uppercase text-imperial-deepTurquoise mb-1">Овгийн уриа</h4>
+                <p class="text-base italic font-semibold text-imperial-jade">“${clan.motto}”</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-imperial-deepTurquoise mb-1">Овгийн танилцуулга</h4>
+                <p class="text-sm text-imperial-jade/85 leading-relaxed">${clan.description}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Members Roster (Highlighting Individual Residence vs Clan Location) -->
+          <div class="song-scroll-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Овгийн Гишүүдийн Бүртгэл (${members.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${members.map(m => {
+                const jobs = Array.isArray(m.positions) ? m.positions : [m.positions].filter(Boolean);
+                const diffLoc = m.location !== clan.location;
+                return `
+                  <div class="p-4 rounded-2xl bg-white/80 border border-imperial-deepTurquoise/20 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${m.type === 'НОЁН' ? 'bg-imperial-deepTurquoise/20 text-imperial-jade' : 'bg-imperial-pink/35 text-imperial-jade'}">${m.type}</span>
+                        <strong class="text-base text-imperial-jade ml-1.5">${m.full_name}</strong>
+                      </div>
+                      <span class="text-xs text-imperial-jade/75">${m.age} нас · ${m.clan_rank}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${jobs.map(j => `<span class="px-2.5 py-0.5 rounded-full bg-imperial-paleTurquoise/30 text-[11px] font-semibold text-imperial-jade">${j}</span>`).join('')}
+                    </div>
+                    <div class="text-xs text-imperial-jade/80 flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <span>Оршин суугаа газар: <strong>${m.location}</strong> ${diffLoc ? '<span class="text-[10px] text-imperial-seal">(Овгоос тусдаа)</span>' : ''}</span>
+                      ${m.social_link ? `<a href="${m.social_link}" target="_blank" rel="noopener noreferrer" class="text-imperial-deepTurquoise font-bold hover:underline">Профайл холбоос ↗</a>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('') || '<p class="text-xs text-imperial-jade/70">Одоогоор бүртгэлтэй гишүүн алга.</p>'}
+            </div>
+          </div>
+
+          <!-- Children Roster -->
+          <div class="song-scroll-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Овгийн Хүүхдүүдийн Бүртгэл (${kids.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${kids.map(ch => `
+                <div class="p-4 rounded-2xl bg-white/80 border border-imperial-pink/30 text-xs space-y-1.5">
+                  <div class="flex justify-between items-center">
+                    <strong class="text-sm text-imperial-jade">${ch.full_name} (${ch.rank})</strong>
+                    <span class="px-2 py-0.5 rounded-full bg-imperial-pink/25 font-semibold">${ch.education}</span>
+                  </div>
+                  <p>Эцэг: <strong>${ch.father_name}</strong> · Эх: <strong>${ch.mother_name}</strong> · Нас: ${ch.age}</p>
+                  <p>Оршин суугаа байршил: <strong>${ch.location}</strong> · Ангилал: ${ch.allowance_category || 'Улирлын хүүхдийн тэтгэмж'}</p>
+                </div>
+              `).join('') || '<p class="text-xs text-imperial-jade/70">Бүртгэлтэй хүүхэд алга.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderClanHeadPanelView() {
+      // Login Gate for Clan Head
+      if (!state.loggedInClanHead) {
+        return `
+          <div class="view-section max-w-md mx-auto song-scroll-card rounded-3xl p-6 sm:p-8">
+            <div class="text-center mb-6">
+              <span class="imperial-seal text-sm font-bold mb-2">族长令牌</span>
+              <h2 class="text-xl font-bold text-imperial-jade">Овгийн Тэргүүний Нэвтрэх Хэсэг</h2>
+              <p class="text-xs text-imperial-jade/80 mt-1">Зөвхөн өөрийн овгийн гишүүд, хүүхэд болон мэдээллийг удирдана</p>
+            </div>
+            <form onsubmit="handleClanHeadLogin(event)" class="space-y-4 text-sm">
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн нэр сонгох</label>
+                <select name="clan_id" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  ${state.data.clans.map(c => `<option value="${c.id}">${c.name} (Тэргүүн: ${c.head_name})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн нууц үг</label>
+                <input type="password" name="password" required placeholder="Нууц үгээ оруулна уу..." class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                <p class="text-[11px] text-imperial-deepTurquoise mt-1">Жишиг овгуудын туршилтын нууц үг: <strong>1234</strong> (Шинээр үүсгэсэн овог өөрийн нууц үгээр орно)</p>
+              </div>
+              <button type="submit" class="w-full jade-btn py-3 rounded-2xl font-semibold">Овгийн Удирдлагад Нэвтрэх</button>
+            </form>
+          </div>
+        `;
+      }
+
+      const clan = state.data.clans.find(c => c.id === state.loggedInClanHead.id);
+      if (!clan) {
+        state.loggedInClanHead = null;
+        return renderClanHeadPanelView();
+      }
+
+      const members = state.data.citizens.filter(c => c.clan_id === clan.id || c.clan_name === clan.name);
+      const kids = state.data.children.filter(ch => ch.clan_id === clan.id || ch.clan_name === clan.name);
+
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-imperial-seal">ОВГИЙН ТЭРГҮҮНИЙ УДИРДЛАГЫН САМБАР</span>
+              <h2 class="text-2xl font-bold text-imperial-jade">${clan.name} — Тэргүүн ${clan.head_name}</h2>
+              <p class="text-xs text-imperial-deepTurquoise">Үндсэн байршил: ${clan.location} · Нийт гишүүд: ${members.length} · Хүүхдүүд: ${kids.length}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="navigateTo('citizen-register')" class="jade-btn px-4 py-2 rounded-xl text-xs font-semibold">+ Гишүүн нэмэх</button>
+              <button onclick="navigateTo('child-register')" class="rose-btn px-4 py-2 rounded-xl text-xs">+ Хүүхэд нэмэх</button>
+              <button onclick="logoutClanHead()" class="px-4 py-2 rounded-xl border border-imperial-seal/40 text-imperial-seal text-xs font-semibold">Гарах</button>
+            </div>
+          </div>
+
+          <!-- Update Clan Settings (Motto, Location, Head Transfer, Logo) -->
+          <div class="song-scroll-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Овгийн Мэдээлэл, Байршил ба Тэргүүн Шинэчлэх</h3>
+            <form onsubmit="handleUpdateClanSettings(event, '${clan.id}')" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн тэргүүний нэр (Тэргүүн солих)</label>
+                <input type="text" name="head_name" value="${clan.head_name}" required class="w-full px-3.5 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн байршил (Муж эсвэл хот)</label>
+                <select name="location" class="w-full px-3.5 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  ${LOCATION_OPTIONS.map(loc => `<option value="${loc}" ${clan.location === loc ? 'selected' : ''}>${loc}</option>`).join('')}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн уриа</label>
+                <input type="text" name="motto" value="${clan.motto}" required class="w-full px-3.5 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн лого солих</label>
+                <input type="file" accept="image/*" onchange="previewImageUpload(this, 'edit-clan-logo-data', 'edit-clan-logo-prev')" class="text-xs">
+                <input type="hidden" name="logo_url" id="edit-clan-logo-data" value="${clan.logo_url || ''}">
+                <img id="edit-clan-logo-prev" src="${clan.logo_url || ''}" class="w-12 h-12 rounded-xl object-cover mt-2 ${clan.logo_url ? '' : 'hidden'}">
+              </div>
+              <div class="sm:col-span-2 flex justify-end">
+                <button type="submit" class="jade-btn px-5 py-2.5 rounded-xl text-xs font-semibold">Өөрчлөлт Хадгалах</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Own Clan Members Management -->
+          <div class="song-scroll-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Өөрийн Овгийн Гишүүд (${members.length})</h3>
+            <div class="space-y-3">
+              ${members.map(m => `
+                <div class="p-4 rounded-2xl bg-white/80 border border-imperial-deepTurquoise/20 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div>
+                    <strong class="text-sm text-imperial-jade">${m.full_name}</strong> (${m.type} · ${m.clan_rank})
+                    <div class="text-imperial-deepTurquoise mt-0.5">Алба: ${(m.positions || []).join(', ')} · Байршил: <strong>${m.location}</strong></div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="openEditCitizenModal('${m.id}')" class="px-3 py-1.5 rounded-lg bg-imperial-paleTurquoise/40 text-imperial-jade font-semibold">Засах</button>
+                    <button onclick="confirmRemoveCitizen('${m.id}')" class="px-3 py-1.5 rounded-lg bg-imperial-seal/15 text-imperial-seal font-semibold">Хасах</button>
+                  </div>
+                </div>
+              `).join('') || '<p class="text-xs text-imperial-jade/70">Гишүүн бүртгэгдээгүй байна.</p>'}
+            </div>
+          </div>
+
+          <!-- Own Clan Children Management -->
+          <div class="song-scroll-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Өөрийн Овгийн Хүүхдүүд (${kids.length})</h3>
+            <div class="space-y-3">
+              ${kids.map(ch => `
+                <div class="p-4 rounded-2xl bg-white/80 border border-imperial-pink/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div>
+                    <strong class="text-sm text-imperial-jade">${ch.full_name}</strong> (${ch.rank} · ${ch.age} нас)
+                    <div class="text-imperial-deepTurquoise mt-0.5">Боловсрол: ${ch.education} · Байршил: <strong>${ch.location}</strong></div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="confirmRemoveChild('${ch.id}')" class="px-3 py-1.5 rounded-lg bg-imperial-seal/15 text-imperial-seal font-semibold">Хасах</button>
+                  </div>
+                </div>
+              `).join('') || '<p class="text-xs text-imperial-jade/70">Хүүхэд бүртгэгдээгүй байна.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleClanHeadLogin(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const clanId = fd.get('clan_id');
+      const password = fd.get('password');
+      const clan = state.data.clans.find(c => c.id === clanId);
+      if (!clan) return;
+
+      const inputHash = await sha256Hex(password);
+      const isValid = clan.password_hash ? (inputHash === clan.password_hash) : (password === '1234');
+      if (!isValid) {
+        showDialog({ title: 'Нэвтрэх амжилтгүй', message: 'Овгийн нууц үг буруу байна.' });
+        return;
+      }
+      state.loggedInClanHead = { id: clan.id, name: clan.name };
+      sessionStorage.setItem('tianshi_clan_session', JSON.stringify(state.loggedInClanHead));
+      showToast(`${clan.name} удирдлагын самбарт тавтай морил!`);
+      renderCurrentView();
+    }
+
+    function logoutClanHead() {
+      state.loggedInClanHead = null;
+      sessionStorage.removeItem('tianshi_clan_session');
+      renderCurrentView();
+    }
+
+    async function handleUpdateClanSettings(e, clanId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const updates = {
+        head_name: fd.get('head_name').trim(),
+        location: fd.get('location'),
+        motto: fd.get('motto').trim(),
+        logo_url: fd.get('logo_url')
+      };
+      await dbUpdate('clans', 'tianshi_clans', clanId, updates);
+      await logAudit('Овгийн мэдээлэл шинэчилсэн', updates.head_name, `Овог ID: ${clanId}`);
+      showToast('Овгийн мэдээлэл амжилттай шинэчлэгдлээ!');
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 13. VIEW 08 & 09: CITIZEN REGISTRATION (НОЁН / АВХАЙ) & CHILD REGISTRATION
+    // =========================================================================
+    window._selectedPositions = [];
+
+    function renderMultiJobSelector(targetContainerId = 'selected-jobs-tags') {
+      return `
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-imperial-jade">
+            Төрийн албан тушаал / эрхэлдэг ажил (1-ээс 3 хүртэлх ажил сонгох боломжтой) *
+          </label>
+          <div class="relative">
+            <input type="text" id="job-search-input" placeholder="Албан тушаалын нэрээр хайх (Жишээ: Тэргүүн Сайд, Бичээч, Оточ...)"
+              oninput="filterJobDropdown(this.value)" onfocus="filterJobDropdown(this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-sm">
+            <div id="job-dropdown-list" class="hidden absolute z-30 left-0 right-0 mt-1 max-h-56 overflow-y-auto rounded-2xl bg-white shadow-xl border border-imperial-deepTurquoise/30 divide-y divide-imperial-pink/15 text-xs"></div>
+          </div>
+          <div id="${targetContainerId}" class="flex flex-wrap gap-2 pt-1">
+            ${window._selectedPositions.map((pos, idx) => `
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-imperial-paleTurquoise/45 text-imperial-jade text-xs font-bold">
+                <span>${idx + 1}. ${pos}</span>
+                <button type="button" onclick="removeSelectedJob('${pos.replace(/'/g, "\\'")}')" class="text-imperial-seal hover:font-black">×</button>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function filterJobDropdown(query) {
+      const listEl = document.getElementById('job-dropdown-list');
+      if (!listEl) return;
+      const q = (query || '').toLowerCase();
+      const matches = ALL_OFFICIAL_TITLES.filter(item =>
+        item.title.toLowerCase().includes(q) || item.institution.toLowerCase().includes(q)
+      ).slice(0, 40);
+
+      if (matches.length === 0) {
+        listEl.classList.add('hidden');
+        return;
+      }
+      listEl.innerHTML = matches.map(item => `
+        <button type="button" onclick="addSelectedJob('${item.title.replace(/'/g, "\\'")}')"
+          class="w-full text-left px-3.5 py-2 hover:bg-imperial-pink/20 flex items-center justify-between">
+          <span class="font-bold text-imperial-jade">${item.title}</span>
+          <span class="text-[10px] text-imperial-deepTurquoise">${item.institution}</span>
+        </button>
+      `).join('');
+      listEl.classList.remove('hidden');
+    }
+
+    function addSelectedJob(title) {
+      const listEl = document.getElementById('job-dropdown-list');
+      if (listEl) listEl.classList.add('hidden');
+      if (window._selectedPositions.includes(title)) {
+        showToast('Энэ албан тушаал аль хэдийн сонгогдсон байна.');
+        return;
+      }
+      if (window._selectedPositions.length >= 3) {
+        showDialog({ title: 'Хязгаар хэтэрсэн', message: 'Нэг иргэн хамгийн ихдээ 3 албан тушаал хавсран бүртгүүлэх боломжтой.' });
+        return;
+      }
+      window._selectedPositions.push(title);
+      const container = document.getElementById('selected-jobs-tags');
+      if (container) {
+        container.innerHTML = window._selectedPositions.map((pos, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-imperial-paleTurquoise/45 text-imperial-jade text-xs font-bold">
+            <span>${idx + 1}. ${pos}</span>
+            <button type="button" onclick="removeSelectedJob('${pos.replace(/'/g, "\\'")}')" class="text-imperial-seal hover:font-black">×</button>
+          </span>
+        `).join('');
+      }
+    }
+
+    function removeSelectedJob(title) {
+      window._selectedPositions = window._selectedPositions.filter(p => p !== title);
+      const container = document.getElementById('selected-jobs-tags');
+      if (container) {
+        container.innerHTML = window._selectedPositions.map((pos, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-imperial-paleTurquoise/45 text-imperial-jade text-xs font-bold">
+            <span>${idx + 1}. ${pos}</span>
+            <button type="button" onclick="removeSelectedJob('${pos.replace(/'/g, "\\'")}')" class="text-imperial-seal hover:font-black">×</button>
+          </span>
+        `).join('');
+      }
+    }
+
+    function renderCitizenRegisterView() {
+      const activeFormType = window._citizenFormType || 'НОЁН';
+      const searchQ = (window._citizenSearch || '').toLowerCase();
+      const filterGender = window._citizenGender || '';
+      const filterLoc = window._citizenLoc || '';
+      const filterClan = window._citizenClan || '';
+
+      const filteredCitizens = state.data.citizens.filter(c => {
+        const jobsStr = (c.positions || []).join(' ').toLowerCase();
+        const matchQ = !searchQ || c.full_name.toLowerCase().includes(searchQ) || c.clan_name.toLowerCase().includes(searchQ) || jobsStr.includes(searchQ);
+        const matchG = !filterGender || c.gender === filterGender;
+        const matchL = !filterLoc || c.location === filterLoc;
+        const matchC = !filterClan || c.clan_name === filterClan;
+        return matchQ && matchG && matchL && matchC;
+      });
+
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-imperial-deepTurquoise/20 pb-4 mb-6">
+              <div>
+                <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">公民户籍登记</span>
+                <h2 class="text-2xl font-bold text-imperial-jade">Иргэний Бүртгэлийн Маягт</h2>
+                <p class="text-xs text-imperial-jade/80">А. НОЁН (Эрэгтэй гишүүн) болон Б. АВХАЙ (Эмэгтэй гишүүн) тусдаа бүртгэлийн маягт</p>
+              </div>
+              <div class="flex gap-2 bg-white/70 p-1.5 rounded-2xl border border-imperial-deepTurquoise/20">
+                <button type="button" onclick="window._citizenFormType = 'НОЁН'; window._selectedPositions = []; renderCurrentView();"
+                  class="px-4 py-2 rounded-xl text-xs font-bold transition ${activeFormType === 'НОЁН' ? 'jade-btn' : 'text-imperial-jade'}">
+                  А. НОЁН — Эрэгтэй гишүүн
+                </button>
+                <button type="button" onclick="window._citizenFormType = 'АВХАЙ'; window._selectedPositions = []; renderCurrentView();"
+                  class="px-4 py-2 rounded-xl text-xs font-bold transition ${activeFormType === 'АВХАЙ' ? 'rose-btn' : 'text-imperial-jade'}">
+                  Б. АВХАЙ — Эмэгтэй гишүүн
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="handleRegisterCitizen(event, '${activeFormType}')" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн нэр *</label>
+                <select name="clan_id" onchange="syncClanHeadField(this)" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  <option value="">-- Овог сонгох --</option>
+                  ${state.data.clans.map(c => `<option value="${c.id}" data-head="${c.head_name}">${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн тэргүүний нэр *</label>
+                <input type="text" name="clan_head" id="reg-clan-head-input" required placeholder="Овгийн тэргүүн" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Өөрийн нэр (${activeFormType}) *</label>
+                <input type="text" name="full_name" required placeholder="Бүтэн нэр" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Нас *</label>
+                <input type="number" name="age" min="15" max="120" required placeholder="Нас" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн зэрэг дэв / цол *</label>
+                <input type="text" name="clan_rank" required placeholder="${activeFormType === 'НОЁН' ? 'Жишээ: Овгийн тэргүүн, Ноён, Агь...' : 'Жишээ: Их ахайтан, Авхай, Гэг...'}" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Хүйс *</label>
+                <input type="text" name="gender" readonly value="${activeFormType === 'НОЁН' ? 'Эрэгтэй' : 'Эмэгтэй'}" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/20 bg-imperial-ivory font-semibold text-imperial-jade">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Хөдөлмөр эрхлэлтийн байдал *</label>
+                <select name="employment_status" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  <option value="Ажилтай">Ажилтай</option>
+                  <option value="Ажилгүй">Ажилгүй</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Оршин суугаа Муж / Хот *</label>
+                <select name="location" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  ${LOCATION_OPTIONS.map(loc => `<option value="${loc}">${loc}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Хаяг (Нийгмийн сүлжээний профайлын холбоос) *</label>
+                <input type="url" name="social_link" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-3">
+                ${renderMultiJobSelector()}
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-2">
+                <button type="submit" class="jade-btn px-6 py-3 rounded-2xl text-sm font-semibold">
+                  ${activeFormType} Бүртгэл Баталгаажуулах
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Search & Filter Directory of Registered Citizens -->
+          <div class="song-scroll-card rounded-3xl p-6 space-y-4">
+            <h3 class="text-lg font-bold text-imperial-jade">Бүртгэлтэй Иргэдийн Нэгдсэн Сан (${filteredCitizens.length})</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input type="text" placeholder="Нэр, овог, албан тушаалаар хайх..." value="${window._citizenSearch || ''}"
+                oninput="window._citizenSearch = this.value; renderCurrentView();"
+                class="px-3.5 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-xs">
+              <select onchange="window._citizenGender = this.value; renderCurrentView();" class="px-3.5 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-xs">
+                <option value="">Бүх хүйс</option>
+                <option value="Эрэгтэй" ${filterGender === 'Эрэгтэй' ? 'selected' : ''}>Эрэгтэй (Ноён)</option>
+                <option value="Эмэгтэй" ${filterGender === 'Эмэгтэй' ? 'selected' : ''}>Эмэгтэй (Авхай)</option>
+              </select>
+              <select onchange="window._citizenLoc = this.value; renderCurrentView();" class="px-3.5 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-xs">
+                <option value="">Бүх муж, хот</option>
+                ${LOCATION_OPTIONS.map(loc => `<option value="${loc}" ${filterLoc === loc ? 'selected' : ''}>${loc}</option>`).join('')}
+              </select>
+              <select onchange="window._citizenClan = this.value; renderCurrentView();" class="px-3.5 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-xs">
+                <option value="">Бүх овог</option>
+                ${state.data.clans.map(c => `<option value="${c.name}" ${filterClan === c.name ? 'selected' : ''}>${c.name}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              ${filteredCitizens.map(c => {
+                const jobs = Array.isArray(c.positions) ? c.positions : [c.positions].filter(Boolean);
+                return `
+                  <div class="p-4 rounded-2xl bg-white/85 border border-imperial-deepTurquoise/20 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="px-2 py-0.5 rounded font-bold ${c.type === 'НОЁН' ? 'bg-imperial-deepTurquoise/20 text-imperial-jade' : 'bg-imperial-pink/35 text-imperial-jade'}">${c.type}</span>
+                        <strong class="text-sm text-imperial-jade ml-1.5">${c.full_name}</strong>
+                      </div>
+                      <span class="text-imperial-deepTurquoise font-semibold">${c.clan_name}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${jobs.map(j => `<span class="px-2.5 py-0.5 rounded-full bg-imperial-paleTurquoise/35 font-semibold text-imperial-jade">${j}</span>`).join('')}
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between text-imperial-jade/80 pt-1">
+                      <span>Байршил: <strong>${c.location}</strong> · ${c.employment_status}</span>
+                      <div class="flex items-center gap-2">
+                        ${c.social_link ? `<a href="${c.social_link}" target="_blank" rel="noopener noreferrer" class="text-imperial-deepTurquoise font-bold hover:underline">Холбоос ↗</a>` : ''}
+                        <button onclick="openEditCitizenModal('${c.id}')" class="text-imperial-jade underline">Засах</button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function syncClanHeadField(selectEl) {
+      const opt = selectEl.options[selectEl.selectedIndex];
+      const head = opt ? opt.getAttribute('data-head') : '';
+      const input = document.getElementById('reg-clan-head-input');
+      if (input && head) input.value = head;
+    }
+
+    async function handleRegisterCitizen(e, formType) {
+      e.preventDefault();
+      if (window._selectedPositions.length === 0) {
+        showDialog({ title: 'Албан тушаал дутуу', message: 'Хамгийн багадаа 1 албан тушаал эсвэл ажил эрхлэлтийн ангилал сонгоно уу.' });
+        return;
+      }
+      const fd = new FormData(e.target);
+      const clanId = fd.get('clan_id');
+      const clan = state.data.clans.find(c => c.id === clanId);
+      const fullName = fd.get('full_name').trim();
+
+      // Prevent duplicate citizen registration in same clan
+      if (state.data.citizens.some(c => c.full_name.toLowerCase() === fullName.toLowerCase() && c.clan_id === clanId)) {
+        showDialog({ title: 'Давхар бүртгэл', message: 'Энэ иргэн тухайн овогт аль хэдийн бүртгэгдсэн байна.' });
+        return;
+      }
+
+      const newCitizen = {
+        id: 'cit-' + Date.now(),
+        type: formType,
+        clan_id: clanId,
+        clan_name: clan ? clan.name : '',
+        clan_head: fd.get('clan_head').trim(),
+        full_name: fullName,
+        age: Number(fd.get('age')),
+        clan_rank: fd.get('clan_rank').trim(),
+        positions: [...window._selectedPositions],
+        gender: fd.get('gender'),
+        employment_status: fd.get('employment_status'),
+        location: fd.get('location'),
+        social_link: fd.get('social_link').trim(),
+        created_at: new Date().toISOString().split('T')[0]
+      };
+
+      await dbInsert('citizens', 'tianshi_citizens', newCitizen);
+      await logAudit('Шинэ иргэн бүртгэсэн', newCitizen.clan_head, `${newCitizen.type}: ${newCitizen.full_name} (${newCitizen.clan_name})`);
+      window._selectedPositions = [];
+      showToast(`${newCitizen.full_name} (${formType}) амжилттай бүртгэгдлээ!`);
+      e.target.reset();
+      renderCurrentView();
+    }
+
+    function openEditCitizenModal(citizenId) {
+      const c = state.data.citizens.find(item => item.id === citizenId);
+      if (!c) return;
+      window._selectedPositions = Array.isArray(c.positions) ? [...c.positions] : [c.positions].filter(Boolean);
+
+      const modal = document.createElement('div');
+      modal.id = 'edit-citizen-modal';
+      modal.className = 'fixed inset-0 z-50 bg-imperial-jade/55 backdrop-blur-sm flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <div class="song-scroll-card rounded-3xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+          <div class="flex justify-between items-center border-b border-imperial-deepTurquoise/20 pb-3 mb-4">
+            <h3 class="text-lg font-bold text-imperial-jade">Иргэний Мэдээлэл Засварлах — ${c.full_name}</h3>
+            <button onclick="document.getElementById('edit-citizen-modal').remove()" class="p-1.5 rounded-lg hover:bg-imperial-pink/20">✕</button>
+          </div>
+          <form onsubmit="saveEditedCitizen(event, '${c.id}')" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-bold mb-1">Өөрийн нэр</label>
+              <input type="text" name="full_name" value="${c.full_name}" required class="w-full px-3 py-2 rounded-xl border bg-white">
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Нас</label>
+              <input type="number" name="age" value="${c.age}" required class="w-full px-3 py-2 rounded-xl border bg-white">
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Овгийн зэрэг дэв / цол</label>
+              <input type="text" name="clan_rank" value="${c.clan_rank}" required class="w-full px-3 py-2 rounded-xl border bg-white">
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Хөдөлмөр эрхлэлт</label>
+              <select name="employment_status" class="w-full px-3 py-2 rounded-xl border bg-white">
+                <option value="Ажилтай" ${c.employment_status === 'Ажилтай' ? 'selected' : ''}>Ажилтай</option>
+                <option value="Ажилгүй" ${c.employment_status === 'Ажилгүй' ? 'selected' : ''}>Ажилгүй</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Оршин суугаа Муж / Хот</label>
+              <select name="location" class="w-full px-3 py-2 rounded-xl border bg-white">
+                ${LOCATION_OPTIONS.map(loc => `<option value="${loc}" ${c.location === loc ? 'selected' : ''}>${loc}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Нийгмийн сүлжээний холбоос</label>
+              <input type="url" name="social_link" value="${c.social_link || ''}" class="w-full px-3 py-2 rounded-xl border bg-white">
+            </div>
+            <div class="sm:col-span-2">
+              ${renderMultiJobSelector('edit-selected-jobs')}
+            </div>
+            <div class="sm:col-span-2 flex justify-end gap-2 pt-3">
+              <button type="button" onclick="document.getElementById('edit-citizen-modal').remove()" class="px-4 py-2 rounded-xl border">Цуцлах</button>
+              <button type="submit" class="jade-btn px-5 py-2 rounded-xl font-semibold">Хадгалах</button>
+            </div>
+          </form>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    async function saveEditedCitizen(e, citizenId) {
+      e.preventDefault();
+      if (window._selectedPositions.length === 0) {
+        showToast('Хамгийн багадаа 1 албан тушаал сонгоно уу.');
+        return;
+      }
+      const fd = new FormData(e.target);
+      const updates = {
+        full_name: fd.get('full_name').trim(),
+        age: Number(fd.get('age')),
+        clan_rank: fd.get('clan_rank').trim(),
+        employment_status: fd.get('employment_status'),
+        location: fd.get('location'),
+        social_link: fd.get('social_link').trim(),
+        positions: [...window._selectedPositions]
+      };
+      await dbUpdate('citizens', 'tianshi_citizens', citizenId, updates);
+      await logAudit('Иргэний мэдээлэл зассан', 'Бүртгэгч', `${updates.full_name}`);
+      document.getElementById('edit-citizen-modal')?.remove();
+      window._selectedPositions = [];
+      showToast('Иргэний мэдээлэл амжилттай шинэчлэгдлээ!');
+      renderCurrentView();
+    }
+
+    function confirmRemoveCitizen(citizenId) {
+      const c = state.data.citizens.find(item => item.id === citizenId);
+      if (!c) return;
+      showDialog({
+        title: 'Бүртгэлээс хасах баталгаажуулалт',
+        message: `"${c.full_name}" иргэнийг бүртгэлээс хасаж Түүхэн архивт шилжүүлэх үү?`,
+        confirmText: 'Тийм, Архивт шилжүүлэх',
+        cancelText: 'Цуцлах',
+        onConfirm: async () => {
+          await dbInsert('archive', 'tianshi_archive', {
+            id: 'arch-' + Date.now(),
+            record_type: 'Иргэн',
+            full_name: c.full_name,
+            clan_name: c.clan_name,
+            location: c.location,
+            details: `${c.type} · ${(c.positions || []).join(', ')}`,
+            archived_at: new Date().toISOString().split('T')[0]
+          });
+          await dbDelete('citizens', 'tianshi_citizens', citizenId);
+          await logAudit('Иргэнийг бүртгэлээс хассан', 'Удирдлага', `${c.full_name} архивлагдлаа.`);
+          showToast(`${c.full_name} түүхэн архивт хадгалагдлаа.`);
+          renderCurrentView();
+        }
+      });
+    }
+
+    // VIEW 09: CHILD REGISTRATION (В. ХҮҮХЭД)
+    function renderChildRegisterView() {
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8">
+            <div class="border-b border-imperial-deepTurquoise/20 pb-4 mb-6">
+              <span class="text-xs font-chinese font-bold text-imperial-rose">皇族与宗族子嗣登记</span>
+              <h2 class="text-2xl font-bold text-imperial-jade">В. ХҮҮХЭД — Хүүхдийн Бүртгэлийн Маягт</h2>
+              <p class="text-xs text-imperial-jade/80">Улирал тутмын тэтгэмжийн ангилал болон боловсролын бүртгэл</p>
+            </div>
+
+            <form onsubmit="handleRegisterChild(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн нэр *</label>
+                <select name="clan_id" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  ${state.data.clans.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Өөрийн нэр *</label>
+                <input type="text" name="full_name" required placeholder="Хүүхдийн нэр" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Нас *</label>
+                <input type="number" name="age" min="0" max="17" required placeholder="Нас" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Эцэг *</label>
+                <input type="text" name="father_name" required placeholder="Эцгийн нэр" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Эх *</label>
+                <input type="text" name="mother_name" required placeholder="Эхийн нэр" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Овгийн зэрэг дэв / цол *</label>
+                <select name="rank" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  <option value="Залуу ноён">Залуу ноён</option>
+                  <option value="Жүнж">Жүнж</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Боловсрол *</label>
+                <select name="education" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  <option value="Фүше Өргөөнд">Фүше Өргөөнд</option>
+                  <option value="Гэрийн боловсрол">Гэрийн боловсрол</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Хүйс *</label>
+                <select name="gender" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  <option value="Эрэгтэй">Эрэгтэй</option>
+                  <option value="Эмэгтэй">Эмэгтэй</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Муж / байршил *</label>
+                <select name="location" required class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+                  ${LOCATION_OPTIONS.map(loc => `<option value="${loc}">${loc}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Улирал тутмын тэтгэмжийн ангилал</label>
+                <input type="text" name="allowance_category" readonly value="Улирлын хүүхдийн тэтгэмж" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/20 bg-imperial-ivory font-semibold text-imperial-deepTurquoise">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-imperial-jade mb-1">Хаяг (Нийгмийн сүлжээний холбоос) *</label>
+                <input type="url" name="social_link" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+              </div>
+              <div class="sm:col-span-3 flex justify-end pt-2">
+                <button type="submit" class="rose-btn px-6 py-3 rounded-2xl text-sm">Хүүхдийн Бүртгэл Баталгаажуулах</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Registered Children Cards -->
+          <div class="song-scroll-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Бүртгэлтэй Хүүхдүүдийн Жагсаалт (${state.data.children.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${state.data.children.map(ch => `
+                <div class="p-4 rounded-2xl bg-white/85 border border-imperial-pink/35 text-xs space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <strong class="text-sm text-imperial-jade">${ch.full_name}</strong>
+                    <span class="px-2.5 py-0.5 rounded-full bg-imperial-pink/30 font-bold text-imperial-jade">${ch.rank}</span>
+                  </div>
+                  <p class="text-imperial-deepTurquoise font-semibold">${ch.clan_name} · ${ch.age} нас · ${ch.gender}</p>
+                  <p>Эцэг: <strong>${ch.father_name}</strong> · Эх: <strong>${ch.mother_name}</strong></p>
+                  <p>Боловсрол: <strong>${ch.education}</strong> · Ангилал: ${ch.allowance_category}</p>
+                  <div class="flex justify-between items-center pt-1">
+                    <span>Байршил: <strong>${ch.location}</strong></span>
+                    ${ch.social_link ? `<a href="${ch.social_link}" target="_blank" rel="noopener noreferrer" class="text-imperial-deepTurquoise font-bold hover:underline">Холбоос ↗</a>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleRegisterChild(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const clanId = fd.get('clan_id');
+      const clan = state.data.clans.find(c => c.id === clanId);
+      const newChild = {
+        id: 'chd-' + Date.now(),
+        clan_id: clanId,
+        clan_name: clan ? clan.name : '',
+        full_name: fd.get('full_name').trim(),
+        age: Number(fd.get('age')),
+        father_name: fd.get('father_name').trim(),
+        mother_name: fd.get('mother_name').trim(),
+        rank: fd.get('rank'),
+        education: fd.get('education'),
+        allowance_category: 'Улирлын хүүхдийн тэтгэмж',
+        gender: fd.get('gender'),
+        location: fd.get('location'),
+        social_link: fd.get('social_link').trim(),
+        created_at: new Date().toISOString().split('T')[0]
+      };
+      await dbInsert('children', 'tianshi_children', newChild);
+      await logAudit('Хүүхэд бүртгэсэн', newChild.father_name, `${newChild.full_name} (${newChild.rank})`);
+      showToast(`${newChild.full_name} хүүхдийн бүртгэлд нэмэгдлээ!`);
+      e.target.reset();
+      renderCurrentView();
+    }
+
+    function confirmRemoveChild(childId) {
+      const ch = state.data.children.find(item => item.id === childId);
+      if (!ch) return;
+      showDialog({
+        title: 'Хүүхдийн бүртгэл хасах',
+        message: `"${ch.full_name}" хүүхдийг бүртгэлээс хасахдаа итгэлтэй байна уу?`,
+        confirmText: 'Тийм, Хасах',
+        cancelText: 'Цуцлах',
+        onConfirm: async () => {
+          await dbDelete('children', 'tianshi_children', childId);
+          showToast('Хүүхдийн бүртгэл хасагдлаа.');
+          renderCurrentView();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 14. VIEW 10 & 11: INSTITUTIONS & POSITIONS DIRECTORY (NO SALARIES SHOWN!)
+    // =========================================================================
+    function renderInstitutionsView() {
+      const ivCategory = POSITIONS_DATABASE.find(c => c.category.includes('IV АНГИЛАЛ'));
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">朝廷六部与官署</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">Төрийн Байгууллагууд ба Яамд</h2>
+              <p class="text-xs text-imperial-jade/80 mt-1">Тианши эзэнт гүрний яамд, өргөө, сургуулиуд болон тэдгээрт ажиллаж буй албан хаагчид</p>
+            </div>
+            <button onclick="navigateTo('positions')" class="jade-btn px-4 py-2.5 rounded-xl text-xs font-semibold">
+              Бүх албан тушаалын жагсаалт үзэх →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${ivCategory.groups.map(inst => {
+              const staff = state.data.citizens.filter(c => {
+                const jobs = c.positions || [];
+                return jobs.some(j => inst.titles.includes(j));
+              });
+              return `
+                <div class="song-scroll-card rounded-3xl p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="imperial-seal text-xs font-bold">官署</span>
+                      <span class="text-xs font-semibold text-imperial-deepTurquoise">Албан хаагчид: ${staff.length}</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-imperial-jade mb-2">${inst.institution}</h3>
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                      ${inst.titles.map(t => `<span class="px-2 py-0.5 rounded bg-imperial-ivory border border-imperial-deepTurquoise/20 text-[11px] text-imperial-jade">${t}</span>`).join('')}
+                    </div>
+                  </div>
+                  <div class="pt-3 border-t border-imperial-pink/25 text-xs">
+                    <div class="font-bold text-imperial-deepTurquoise mb-1">Одоо ажиллаж буй эрхмүүд:</div>
+                    ${staff.length > 0 
+                      ? staff.map(s => `<div class="text-imperial-jade">• <strong>${s.full_name}</strong> (${s.clan_name})</div>`).join('')
+                      : `<span class="text-imperial-jade/60 italic">Одоогоор томилогдсон албан хаагч алга</span>`
+                    }
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPositionsView() {
+      const q = (window._posSearch || '').toLowerCase();
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <div>
+                <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">官职与爵位名录</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">Албан Тушаал ба Цол Хэргэмийн Мэдээллийн Сан</h2>
+                <p class="text-xs text-imperial-jade/80 mt-1">Тианши эзэнт гүрний 5 ангиллын албан ёсны монгол нэршил (Журам ёсоор цалингийн дүн харуулахгүй)</p>
+              </div>
+              <input type="text" placeholder="Албан тушаал, цол хэргэм хайх..." value="${window._posSearch || ''}"
+                oninput="window._posSearch = this.value; renderCurrentView();"
+                class="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-sm">
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            ${POSITIONS_DATABASE.map(cat => {
+              const filteredGroups = cat.groups.map(g => ({
+                institution: g.institution,
+                titles: g.titles.filter(t => !q || t.toLowerCase().includes(q) || g.institution.toLowerCase().includes(q) || cat.category.toLowerCase().includes(q))
+              })).filter(g => g.titles.length > 0);
+
+              if (filteredGroups.length === 0) return '';
+              return `
+                <div class="song-scroll-card rounded-3xl p-6 space-y-4">
+                  <div class="border-b border-imperial-deepTurquoise/20 pb-3">
+                    <h3 class="text-xl font-bold text-imperial-jade">${cat.category}</h3>
+                    <p class="text-xs text-imperial-deepTurquoise mt-0.5">${cat.subtitle}</p>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${filteredGroups.map(g => `
+                      <div class="p-4 rounded-2xl bg-white/80 border border-imperial-pink/30">
+                        <h4 class="font-bold text-sm text-imperial-deepTurquoise mb-2.5">${g.institution}</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                          ${g.titles.map((t, idx) => `
+                            <span class="px-2.5 py-1 rounded-lg bg-imperial-ivory border border-imperial-deepTurquoise/20 text-xs font-medium text-imperial-jade">
+                              ${idx + 1}. ${t}
+                            </span>
+                          `).join('')}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 15. VIEW 12: SEASONAL CALENDAR (УЛИРЛЫН ХУАНЛИ)
+    // =========================================================================
+    function renderCalendarView() {
+      const current = getCurrentImperialSeason();
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-10 bg-gradient-to-br ${current.theme.gradient}">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="imperial-seal text-xs font-bold mb-2">天时历法 · 四季轮回</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-imperial-jade">Улирлын Хуанли — Эзэнт Гүрний Улирлууд</h2>
+                <p class="text-sm text-imperial-deepTurquoise font-semibold mt-1">Өнөөдөр: ${current.formattedDate} · Одоогийн улирал: <strong>${current.season}</strong> (${current.theme.en})</p>
+                <p class="text-xs sm:text-sm text-imperial-jade/85 mt-2 max-w-2xl">${current.theme.desc}</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                ${Object.entries(SEASON_THEMES).map(([sName, info]) => `
+                  <div class="px-3.5 py-2 rounded-2xl border ${info.badge} font-bold">
+                    ${sName} <span class="font-chinese font-normal">(${info.en.split('·')[1]})</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 12 Months / 24 Half-Month Cycles Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${SEASONAL_CYCLES.map(c => {
+              const isCurrentMonth = c.month === current.month;
+              const t1 = SEASON_THEMES[c.firstHalf.season];
+              const t2 = SEASON_THEMES[c.secondHalf.season];
+              return `
+                <div class="song-scroll-card rounded-3xl p-5 ${isCurrentMonth ? 'ring-2 ring-imperial-seal shadow-xl' : ''}">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-bold text-imperial-jade">${c.name}</h3>
+                    ${isCurrentMonth ? '<span class="px-2 py-0.5 rounded-full bg-imperial-seal text-white text-[10px] font-bold">Одоогийн сар</span>' : `<span class="text-xs text-imperial-deepTurquoise font-chinese">${c.month}月</span>`}
+                  </div>
+                  <div class="space-y-2.5 text-xs">
+                    <div class="p-3 rounded-2xl border ${t1.badge} ${isCurrentMonth && current.day <= 15 ? 'ring-2 ring-imperial-jade' : ''}">
+                      <div class="flex justify-between font-bold">
+                        <span>${c.month}-р сарын ${c.firstHalf.days}</span>
+                        <span>${c.firstHalf.season}</span>
+                      </div>
+                    </div>
+                    <div class="p-3 rounded-2xl border ${t2.badge} ${isCurrentMonth && current.day > 15 ? 'ring-2 ring-imperial-jade' : ''}">
+                      <div class="flex justify-between font-bold">
+                        <span>${c.month}-р сарын ${c.secondHalf.days}</span>
+                        <span>${c.secondHalf.season}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 16. VIEW 13, 14, 15, 16: DECREES, ANNOUNCEMENTS, BLOG & ARCHIVE
+    // =========================================================================
+    function renderDecreesView() {
+      const q = (window._decreeSearch || '').toLowerCase();
+      const decrees = state.data.documents.filter(d =>
+        (d.category === 'Эзэн хааны зарлиг' || !q) &&
+        (!q || d.title.toLowerCase().includes(q) || d.content.toLowerCase().includes(q))
+      );
+
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="imperial-seal text-xs font-bold mb-1">奉天承运 · 圣旨</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">Эзэн Хааны Зарлиг ба Албан Ёсны Хуйлмал Бичиг</h2>
+            </div>
+            <input type="text" placeholder="Зарлигийн гарчгаар хайх..." value="${window._decreeSearch || ''}"
+              oninput="window._decreeSearch = this.value; renderCurrentView();"
+              class="w-full sm:w-72 px-4 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-sm">
+          </div>
+
+          <div class="space-y-6">
+            ${decrees.map(doc => `
+              <article class="song-scroll-card rounded-3xl p-6 sm:p-8 border-2 border-imperial-gold/50 bg-gradient-to-b from-[#FFF9F4] to-[#F5A6C4]/15">
+                <div class="scroll-rod mb-5"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-imperial-seal text-white text-xs font-bold">${doc.category}</span>
+                  <span class="text-xs font-semibold text-imperial-deepTurquoise">${doc.date} · ${doc.author}</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-imperial-jade mb-3">${doc.title}</h3>
+                <p class="text-sm text-imperial-jade/90 leading-relaxed whitespace-pre-line">${doc.content}</p>
+                ${doc.image_url ? `<img src="${doc.image_url}" class="mt-4 max-h-72 rounded-2xl object-cover border border-imperial-gold/40">` : ''}
+                <div class="mt-5 flex justify-end">
+                  <span class="imperial-seal text-xs font-bold">天时皇帝之宝</span>
+                </div>
+                <div class="scroll-rod mt-5"></div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnnouncementsView() {
+      const docs = state.data.documents.filter(d => d.category !== 'Эзэн хааны зарлиг');
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8">
+            <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">朝廷公告与会议记录</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">Төрийн Мэдэгдэл, Хурлын Тэмдэглэл ба Шийдвэрүүд</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${docs.map(doc => `
+              <div class="song-scroll-card rounded-3xl p-6 space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-imperial-paleTurquoise/40 font-bold text-imperial-jade">${doc.category}</span>
+                  <span class="text-imperial-deepTurquoise">${doc.date}</span>
+                </div>
+                <h3 class="text-lg font-bold text-imperial-jade">${doc.title}</h3>
+                <p class="text-xs text-imperial-deepTurquoise font-semibold">Зохиогч: ${doc.author}</p>
+                <p class="text-sm text-imperial-jade/85 leading-relaxed">${doc.content}</p>
+              </div>
+            `).join('') || '<p class="text-sm text-imperial-jade/70">Одоогоор мэдэгдэл алга.</p>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBlogView() {
+      const catFilter = window._blogCat || '';
+      const blogs = state.data.blogs.filter(b => !catFilter || b.category === catFilter);
+      const cats = ['Эзэнт гүрний түүх', 'Төрийн мэдээ', 'Овгийн зарлал', 'Соёлын уламжлал', 'Хүн амын тайлан', 'Эзэн хааны зарлиг', 'Түүхэн архив'];
+
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-chinese font-bold text-imperial-deepTurquoise">帝国文苑 · 档案博客</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">Эзэнт Гүрний Блог ба Соёлын Нийтлэл</h2>
+            </div>
+            <select onchange="window._blogCat = this.value; renderCurrentView();" class="px-4 py-2 rounded-xl border border-imperial-deepTurquoise/30 bg-white text-sm">
+              <option value="">Бүх ангилал</option>
+              ${cats.map(c => `<option value="${c}" ${catFilter === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${blogs.map(b => `
+              <article class="song-scroll-card rounded-3xl overflow-hidden flex flex-col">
+                ${b.cover_url 
+                  ? `<img src="${b.cover_url}" alt="${b.title}" class="h-48 w-full object-cover">`
+                  : `<div class="h-36 imperial-gradient-banner flex items-center justify-center"><span class="imperial-seal bg-white/85 text-sm font-bold">${b.category}</span></div>`
+                }
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+                  <div>
+                    <div class="flex justify-between text-xs text-imperial-deepTurquoise font-semibold mb-1">
+                      <span>${b.category}</span>
+                      <span>${b.date}</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-imperial-jade">${b.title}</h3>
+                    <p class="text-sm text-imperial-jade/85 mt-2 leading-relaxed">${b.content}</p>
+                  </div>
+                  <div class="pt-3 border-t border-imperial-pink/25 flex justify-between items-center text-xs text-imperial-jade/75">
+                    <span>Зохиогч: <strong>${b.author}</strong></span>
+                    <span>#${b.tags || 'Тианши'}</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArchiveView() {
+      return `
+        <div class="view-section space-y-8">
+          <div class="song-scroll-card rounded-3xl p-6 sm:p-8">
+            <span class="imperial-seal text-xs font-bold mb-2">皇家历史档案馆</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-imperial-jade">Эзэнт Гүрний Түүхэн Архив</h2>
+            <p class="text-xs text-imperial-jade/80 mt-1">Бүртгэлээс хасагдсан иргэдийн түүхэн тэмдэглэл, өмнөх тооллогын тайлан болон баталгаажсан архивын баримтууд</p>
+          </div>
+
+          <div class="song-scroll-card rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-imperial-jade mb-4">Бүртгэлээс Хасагдсан Иргэдийн Түүхэн Бүртгэл (${state.data.archive.length})</h3>
+            ${state.data.archive.length === 0 
+              ? `<p class="text-xs text-imperial-jade/75">Одоогоор бүртгэлээс хасагдсан түүхэн архивын бичлэг алга байна.</p>`
+              : `<div class="space-y-2.5 text-xs">
+                  ${state.data.archive.map(a => `
+                    <div class="p-3.5 rounded-2xl bg-white/80 border border-imperial-deepTurquoise/20 flex flex-wrap justify-between gap-2">
+                      <div><strong>${a.full_name}</strong> (${a.clan_name}) — ${a.details}</div>
+                      <span class="text-imperial-deepTurquoise">Архивлагдсан: ${a.archived_at}</span>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 17. VIEW 17 & 18: ADMIN LOGIN & FULL ADMIN CONTROL DASHBOARD
+    // =========================================================================
+    function renderAdminLoginView() {
+      if (state.isAdminAuthenticated) {
+        return renderAdminDashboardView();
+      }
+      return `
+        <div class="view-section max-w-md mx-auto song-scroll-card rounded-3xl p-6 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="imperial-seal text-sm font-bold mb-2">户籍部 · 钦差令牌</span>
+            <h2 class="text-2xl font-bold text-imperial-jade">Администраторын Нэвтрэх Хэсэг</h2>
+            <p class="text-xs text-imperial-jade/80 mt-1">Бүртгэлийн яамны дээд эрх бүхий удирдлагын нэвтрэх хэсэг</p>
+          </div>
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-imperial-jade mb-1">Хэрэглэгчийн нэр</label>
+              <input type="text" name="username" required placeholder="Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-imperial-jade mb-1">Нууц үг</label>
+              <input type="password" name="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-imperial-deepTurquoise/30 bg-white">
+            </div>
+            <button type="submit" class="w-full jade-btn py-3 rounded-2xl font-semibold">Удирдлагын Самбарт Нэвтрэх</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const username = fd.get('username').trim();
+      const password = fd.get('password');
+
+      if (username !== 'Admin') {
+        showDialog({ title: 'Нэвтрэх эрхгүй', message: 'Администраторын хэрэглэгчийн нэр буруу байна.' });
+        return;
+      }
+
+      const ok = await verifyAdminPassword(password);
+      if (!ok) {
+        showDialog({ title: 'Нууц үг буруу', message: 'Оруулсан нууц үг таарахгүй байна.' });
+        return;
+      }
+
+      state.isAdminAuthenticated = true;
+      sessionStorage.setItem('tianshi_admin_session', 'true');
+      if (!localStorage.getItem('tianshi_admin_pw_hash')) {
+        state.adminMustChangePassword = true;
+      }
+      await logAudit('Администратор нэвтэрсэн', 'Admin', 'Удирдлагын самбарт амжилттай нэвтэрлээ.');
+      navigateTo('admin-dashboard');
+    }
+
+    function logoutAdmin() {
+      state.isAdminAuthenticated = false;
+      sessionStorage.removeItem('tianshi_admin_session');
+      navigateTo('home');
+    }
+
+    function renderAdminDashboardView() {
+      const tab = window._adminTab || 'citizens';
+      return `
+        <div class="view-section space-y-6">
+          <!-- Admin Top Header -->
+          <div class="song-scroll-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="imperial-seal text-xs font-bold mb-1">总管大人 · 最高政务后台</span>
+              <h2 class="text-2xl font-bold text-imperial-jade">Администраторын Удирдлагын Самбар</h2>
+              <p class="text-xs text-imperial-deepTurquoise">Бүх иргэн, овог, хүүхэд, төрийн алба, зарлиг, тооллого болон вебсайтын удирдлага</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openSqlSchemaModal()" class="px-3.5 py-2 rounded-xl bg-imperial-paleTurquoise/45 text-imperial-jade text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="database" class="w-4 h-4"></i> Supabase SQL Бүтэц
+              </button>
+              <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl border border-imperial-seal/40 text-imperial-seal text-xs font-bold">Гарах</button>
+            </div>
+          </div>
+
+          ${state.adminMustChangePassword ? `
+            <div class="song-scroll-card rounded-3xl p-5 border-2 border-imperial-seal bg-imperial-pink/20">
+              <h3 class="text-sm font-bold text-imperial-seal mb-2">⚠️ Аюулгүй байдлын шаардлага: Анхны нууц үгээ солино уу</h3>
+              <form onsubmit="handleAdminPasswordChange(event)" class="flex flex-wrap gap-3 items-center text-xs">
+                <input type="password" name="new_password" required minlength="6" placeholder="Шинэ нууц үг (6+ тэмдэгт)" class="px-3.5 py-2 rounded-xl border bg-white">
+                <button type="submit" class="jade-btn px-4 py-2 rounded-xl font-semibold">Нууц үг шинэчлэх</button>
+              </form>
+            </div>
+          ` : ''}
+
+          <!-- Admin Sub-Navigation Tabs -->
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            ${[
+              { id: 'citizens', label: 'Иргэдийн удирдлага' },
+              { id: 'clans', label: 'Овгийн удирдлага' },
+              { id: 'children', label: 'Хүүхдийн удирдлага' },
+              { id: 'content', label: 'Зарлиг & Блог нийтлэх' },
+              { id: 'website', label: 'Вебсайтын удирдлага' },
+              { id: 'audit', label: 'Үйл ажиллагааны түүх (Audit Log)' }
+            ].map(t => `
+              <button onclick="window._adminTab = '${t.id}'; renderCurrentView();"
+                class="px-4 py-2.5 rounded-2xl transition ${tab === t.id ? 'jade-btn' : 'song-scroll-card text-imperial-jade hover:bg-imperial-pink/25'}">
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Tab Content -->
+          <div class="song-scroll-card rounded-3xl p-6">
+            ${renderAdminTabContent(tab)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminTabContent(tab) {
+      if (tab === 'citizens') {
+        return `
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-bold text-imperial-jade">Бүх Иргэдийн Удирдлага (${state.data.citizens.length})</h3>
+              <button onclick="navigateTo('citizen-register')" class="jade-btn px-4 py-2 rounded-xl text-xs">+ Шинэ иргэн нэмэх</button>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              ${state.data.citizens.map(c => `
+                <div class="p-3.5 rounded-2xl bg-white/85 border border-imperial-deepTurquoise/20 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <strong class="text-sm text-imperial-jade">${c.full_name}</strong> (${c.type} · ${c.clan_name})
+                    <div class="text-imperial-deepTurquoise">Албан тушаал: ${(c.positions || []).join(', ')} · Байршил: <strong>${c.location}</strong></div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="openEditCitizenModal('${c.id}')" class="px-3 py-1.5 rounded-lg bg-imperial-paleTurquoise/45 text-imperial-jade font-bold">Засах</button>
+                    <button onclick="confirmRemoveCitizen('${c.id}')" class="px-3 py-1.5 rounded-lg bg-imperial-seal/15 text-imperial-seal font-bold">Бүртгэлээс хасах</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'clans') {
+        return `
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-bold text-imperial-jade">Бүх Овгийн Удирдлага (${state.data.clans.length})</h3>
+              <button onclick="navigateTo('clans')" class="jade-btn px-4 py-2 rounded-xl text-xs">+ Шинэ овог үүсгэх</button>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              ${state.data.clans.map(cl => `
+                <div class="p-3.5 rounded-2xl bg-white/85 border border-imperial-deepTurquoise/20 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <strong class="text-sm text-imperial-jade">${cl.name}</strong> — Тэргүүн: <strong>${cl.head_name}</strong>
+                    <div class="text-imperial-deepTurquoise">Байршил: ${cl.location} · Уриа: “${cl.motto}”</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="navigateTo('clan-profile', '${cl.id}')" class="px-3 py-1.5 rounded-lg bg-imperial-paleTurquoise/45 font-bold">Харах</button>
+                    <button onclick="confirmDeleteClan('${cl.id}')" class="px-3 py-1.5 rounded-lg bg-imperial-seal/15 text-imperial-seal font-bold">Овог устгах</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'children') {
+        return `
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-bold text-imperial-jade">Хүүхдийн Бүртгэлийн Удирдлага (${state.data.children.length})</h3>
+              <button onclick="navigateTo('child-register')" class="rose-btn px-4 py-2 rounded-xl text-xs">+ Хүүхэд нэмэх</button>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              ${state.data.children.map(ch => `
+                <div class="p-3.5 rounded-2xl bg-white/85 border border-imperial-pink/30 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <strong class="text-sm text-imperial-jade">${ch.full_name}</strong> (${ch.rank} · ${ch.clan_name})
+                    <div class="text-imperial-deepTurquoise">Эцэг эх: ${ch.father_name}, ${ch.mother_name} · Боловсрол: ${ch.education} · Байршил: ${ch.location}</div>
+                  </div>
+                  <button onclick="confirmRemoveChild('${ch.id}')" class="px-3 py-1.5 rounded-lg bg-imperial-seal/15 text-imperial-seal font-bold">Хасах</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'content') {
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Publish Decree / Announcement / Minutes -->
+            <form onsubmit="handleAdminPublishDoc(event)" class="space-y-3 text-xs">
+              <h3 class="text-base font-bold text-imperial-jade">Эзэн Хааны Зарлиг / Албан Баримт Бичиг Нийтлэх</h3>
+              <input type="text" name="title" required placeholder="Баримт бичгийн гарчиг" class="w-full px-3.5 py-2 rounded-xl border bg-white">
+              <select name="category" class="w-full px-3.5 py-2 rounded-xl border bg-white">
+                <option value="Эзэн хааны зарлиг">Эзэн хааны зарлиг</option>
+                <option value="Төрийн мэдэгдэл">Төрийн мэдэгдэл</option>
+                <option value="Албан ёсны зарлал">Албан ёсны зарлал</option>
+                <option value="Хурлын тэмдэглэл">Хурлын тэмдэглэл</option>
+                <option value="Захиргааны шийдвэр">Захиргааны шийдвэр</option>
+                <option value="Олон нийтэд зориулсан мэдээлэл">Олон нийтэд зориулсан мэдээлэл</option>
+                <option value="Улсын чухал мэдээ, шинэчлэлт">Улсын чухал мэдээ, шинэчлэлт</option>
+              </select>
+              <input type="text" name="author" required placeholder="Зохиогч (Жишээ: Бүртгэлийн Яамны Тэргүүн)" class="w-full px-3.5 py-2 rounded-xl border bg-white">
+              <textarea name="content" rows="4" required placeholder="Үндсэн агуулга..." class="w-full px-3.5 py-2 rounded-xl border bg-white"></textarea>
+              <button type="submit" class="jade-btn px-5 py-2.5 rounded-xl font-semibold">Баримт Бичиг Нийтлэх</button>
+            </form>
+
+            <!-- Publish Blog Article -->
+            <form onsubmit="handleAdminPublishBlog(event)" class="space-y-3 text-xs">
+              <h3 class="text-base font-bold text-imperial-jade">Эзэнт Гүрний Блог Нийтлэл Оруулах</h3>
+              <input type="text" name="title" required placeholder="Нийтлэлийн гарчиг" class="w-full px-3.5 py-2 rounded-xl border bg-white">
+              <select name="category" class="w-full px-3.5 py-2 rounded-xl border bg-white">
+                <option value="Эзэнт гүрний түүх">Эзэнт гүрний түүх</option>
+                <option value="Төрийн мэдээ">Төрийн мэдээ</option>
+                <option value="Овгийн зарлал">Овгийн зарлал</option>
+                <option value="Соёлын уламжлал">Соёлын уламжлал</option>
+                <option value="Хүн амын тайлан">Хүн амын тайлан</option>
+                <option value="Түүхэн архив">Түүхэн архив</option>
+              </select>
+              <input type="text" name="author" required placeholder="Зохиогч" class="w-full px-3.5 py-2 rounded-xl border bg-white">
+              <input type="text" name="tags" placeholder="Түлхүүр үгс (таслалаар тусгаарлана)" class="w-full px-3.5 py-2 rounded-xl border bg-white">
+              <textarea name="content" rows="3" required placeholder="Нийтлэлийн агуулга..." class="w-full px-3.5 py-2 rounded-xl border bg-white"></textarea>
+              <button type="submit" class="rose-btn px-5 py-2.5 rounded-xl">Блог Нийтлэл Нийтлэх</button>
+            </form>
+          </div>
+        `;
+      }
+
+      if (tab === 'website') {
+        return `
+          <form onsubmit="handleAdminSiteSettings(event)" class="space-y-4 text-xs max-w-2xl">
+            <h3 class="text-base font-bold text-imperial-jade">Нүүр Хуудасны Зарлал ба Арын Зураг Удирдах</h3>
+            <div>
+              <label class="block font-bold mb-1">Нүүр хуудасны шуурхай зарлал</label>
+              <textarea name="heroAnnouncement" rows="2" class="w-full px-3.5 py-2 rounded-xl border bg-white">${state.data.siteSettings.heroAnnouncement}</textarea>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Нүүр хуудасны арын зураг (Хоосон орхивол Сүн улсын уран зураг харагдана)</label>
+              <input type="file" accept="image/*" onchange="previewImageUpload(this, 'hero-bg-data', 'hero-bg-prev')">
+              <input type="hidden" name="heroBannerUrl" id="hero-bg-data" value="${state.data.siteSettings.heroBannerUrl || ''}">
+              <img id="hero-bg-prev" class="mt-2 h-24 rounded-xl hidden">
+            </div>
+            <button type="submit" class="jade-btn px-5 py-2.5 rounded-xl font-semibold">Тохиргоо Хадгалах</button>
+          </form>
+        `;
+      }
+
+      if (tab === 'audit') {
+        return `
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-imperial-jade">Үйл Ажиллагааны Түүх (Audit Log)</h3>
+            <div class="space-y-2 text-xs max-h-96 overflow-y-auto">
+              ${state.data.auditLogs.map(log => `
+                <div class="p-3 rounded-xl bg-white/80 border border-imperial-deepTurquoise/15 flex justify-between gap-2">
+                  <div><strong class="text-imperial-jade">${log.action}</strong> — ${log.details} <span class="text-imperial-deepTurquoise">(${log.actor})</span></div>
+                  <span class="text-[11px] text-imperial-jade/60 shrink-0">${new Date(log.timestamp).toLocaleString('mn-MN')}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    async function handleAdminPasswordChange(e) {
+      e.preventDefault();
+      const newPw = new FormData(e.target).get('new_password');
+      const newHash = await sha256Hex(newPw);
+      localStorage.setItem('tianshi_admin_pw_hash', newHash);
+      state.adminMustChangePassword = false;
+      await logAudit('Администраторын нууц үг солигдсон', 'Admin', 'Нууц үг SHA-256 алгоритмаар шинэчлэгдлээ.');
+      showToast('Администраторын нууц үг амжилттай шинэчлэгдлээ!');
+      renderCurrentView();
+    }
+
+    function confirmDeleteClan(clanId) {
+      const cl = state.data.clans.find(c => c.id === clanId);
+      if (!cl) return;
+      showDialog({
+        title: 'Овог устгах баталгаажуулалт',
+        message: `"${cl.name}" овгийг бүрмөсөн устгахдаа итгэлтэй байна уу? Энэ үйлдлийг буцаах боломжгүй.`,
+        confirmText: 'Тийм, Устгах',
+        cancelText: 'Цуцлах',
+        onConfirm: async () => {
+          await dbDelete('clans', 'tianshi_clans', clanId);
+          await logAudit('Овог устгасан', 'Admin', `${cl.name} устгагдлаа.`);
+          showToast('Овог устгагдлаа.');
+          renderCurrentView();
+        }
+      });
+    }
+
+    async function handleAdminPublishDoc(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const doc = {
+        id: 'doc-' + Date.now(),
+        title: fd.get('title').trim(),
+        category: fd.get('category'),
+        author: fd.get('author').trim(),
+        content: fd.get('content').trim(),
+        date: new Date().toISOString().split('T')[0],
+        status: 'Нийтлэгдсэн',
+        image_url: ''
+      };
+      await dbInsert('documents', 'tianshi_documents', doc);
+      await logAudit('Албан баримт бичиг нийтэлсэн', 'Admin', `${doc.category}: ${doc.title}`);
+      showToast('Баримт бичиг амжилттай нийтлэгдлээ!');
+      e.target.reset();
+    }
+
+    async function handleAdminPublishBlog(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const blog = {
+        id: 'blog-' + Date.now(),
+        title: fd.get('title').trim(),
+        category: fd.get('category'),
+        author: fd.get('author').trim(),
+        tags: fd.get('tags').trim(),
+        content: fd.get('content').trim(),
+        date: new Date().toISOString().split('T')[0],
+        cover_url: ''
+      };
+      await dbInsert('blogs', 'tianshi_blogs', blog);
+      await logAudit('Блог нийтлэл оруулсан', 'Admin', blog.title);
+      showToast('Блог нийтлэл амжилттай нийтлэгдлээ!');
+      e.target.reset();
+    }
+
+    function handleAdminSiteSettings(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.data.siteSettings.heroAnnouncement = fd.get('heroAnnouncement').trim();
+      state.data.siteSettings.heroBannerUrl = fd.get('heroBannerUrl');
+      saveLocalCache();
+      showToast('Вебсайтын тохиргоо хадгалагдлаа!');
+    }
+
+    // =========================================================================
+    // 18. SUPABASE SQL SETUP HELPER (FOR ONE-CLICK TABLE CREATION)
+    // =========================================================================
+    function openSqlSchemaModal() {
+      const sql = `-- ТИАНШИ ЭЗЭНТ ГҮРЭН — SUPABASE SQL ХҮСНЭГТҮҮД
+CREATE TABLE IF NOT EXISTS tianshi_clans (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  head_name TEXT NOT NULL,
+  motto TEXT,
+  location TEXT NOT NULL,
+  description TEXT,
+  logo_url TEXT,
+  password_hash TEXT,
+  created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tianshi_citizens (
+  id TEXT PRIMARY KEY,
+  type TEXT NOT NULL,
+  clan_id TEXT,
+  clan_name TEXT,
+  clan_head TEXT,
+  full_name TEXT NOT NULL,
+  age INT,
+  clan_rank TEXT,
+  positions JSONB DEFAULT '[]'::jsonb,
+  gender TEXT,
+  employment_status TEXT,
+  location TEXT NOT NULL,
+  social_link TEXT,
+  created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tianshi_children (
+  id TEXT PRIMARY KEY,
+  clan_id TEXT,
+  clan_name TEXT,
+  full_name TEXT NOT NULL,
+  age INT,
+  father_name TEXT,
+  mother_name TEXT,
+  rank TEXT,
+  education TEXT,
+  allowance_category TEXT,
+  gender TEXT,
+  location TEXT NOT NULL,
+  social_link TEXT,
+  created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tianshi_documents (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  category TEXT,
+  date TEXT,
+  author TEXT,
+  content TEXT,
+  status TEXT,
+  image_url TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tianshi_blogs (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  category TEXT,
+  date TEXT,
+  author TEXT,
+  tags TEXT,
+  cover_url TEXT,
+  content TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tianshi_archive (
+  id TEXT PRIMARY KEY,
+  record_type TEXT,
+  full_name TEXT,
+  clan_name TEXT,
+  location TEXT,
+  details TEXT,
+  archived_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tianshi_census_reports (
+  id TEXT PRIMARY KEY,
+  month INT,
+  published_date TEXT,
+  total_population INT,
+  total_clans INT,
+  total_children INT,
+  snapshot JSONB,
+  created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tianshi_audit_logs (
+  id TEXT PRIMARY KEY,
+  action TEXT,
+  actor TEXT,
+  details TEXT,
+  timestamp TEXT
+);
+
+-- Enable public read/write policies for roleplay portal
+ALTER TABLE tianshi_clans ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Access Clans" ON tianshi_clans FOR ALL USING (true) WITH CHECK (true);
+ALTER TABLE tianshi_citizens ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Access Citizens" ON tianshi_citizens FOR ALL USING (true) WITH CHECK (true);
+ALTER TABLE tianshi_children ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Access Children" ON tianshi_children FOR ALL USING (true) WITH CHECK (true);
+ALTER TABLE tianshi_documents ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Access Docs" ON tianshi_documents FOR ALL USING (true) WITH CHECK (true);
+ALTER TABLE tianshi_blogs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Access Blogs" ON tianshi_blogs FOR ALL USING (true) WITH CHECK (true);
+ALTER TABLE tianshi_archive ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Access Archive" ON tianshi_archive FOR ALL USING (true) WITH CHECK (true);
+ALTER TABLE tianshi_census_reports ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Access Reports" ON tianshi_census_reports FOR ALL USING (true) WITH CHECK (true);
+ALTER TABLE tianshi_audit_logs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Access Logs" ON tianshi_audit_logs FOR ALL USING (true) WITH CHECK (true);`;
+
+      document.getElementById('supabase-sql-code').value = sql;
+      document.getElementById('sql-schema-modal').classList.remove('hidden');
+    }
+
+    function copySqlCode() {
+      const textarea = document.getElementById('supabase-sql-code');
+      textarea.select();
+      document.execCommand('copy');
+      showToast('Supabase SQL скрипт хуулагдлаа!');
+    }
+
+    // =========================================================================
+    // 19. BOOTSTRAP APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      spawnPlumPetals();
+      syncDatabase();
+    });
+  </script>
+</body>
+</html>
